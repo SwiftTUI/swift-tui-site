@@ -43,11 +43,12 @@ const { id = "demo-terminal" } = Astro.props;
         </a>
       </div>
     ) : (
-      <swift-tui-demo data-src={iframeSrc}>
+      <swift-tui-demo data-src={iframeSrc} data-state="idle">
         <iframe
           title="SwiftTUI CounterApp running through the WASI browser host"
           referrerpolicy="same-origin"
-          tabindex="0"
+          tabindex="-1"
+          inert
         />
 
         <div class="demo-state demo-state--idle" data-state-view="idle">
@@ -63,6 +64,7 @@ const { id = "demo-terminal" } = Astro.props;
           hidden
           role="status"
           aria-live="polite"
+          tabindex="-1"
         >
           <span class="loading-mark" aria-hidden="true" />
           <p>Starting the WASI runtime</p>
@@ -129,6 +131,7 @@ const { id = "demo-terminal" } = Astro.props;
 
     private onMessage = (event: MessageEvent) => {
       if (
+        !this.started ||
         event.origin !== window.location.origin ||
         event.source !== this.frame.contentWindow ||
         event.data?.type !== "swifttui-demo-ready"
@@ -156,10 +159,28 @@ const { id = "demo-terminal" } = Astro.props;
     }
 
     private setState(state: "idle" | "loading" | "ready" | "error") {
+      const active = document.activeElement;
+      let moveFocus = active === this.frame && state !== "ready";
       this.dataset.state = state;
       this.querySelectorAll<HTMLElement>("[data-state-view]").forEach((view) => {
-        view.hidden = view.dataset.stateView !== state;
+        const hidden = view.dataset.stateView !== state;
+        if (hidden && view.contains(active)) moveFocus = true;
+        view.hidden = hidden;
       });
+      this.frame.inert = state !== "ready";
+      if (state === "ready") this.frame.removeAttribute("tabindex");
+      else this.frame.tabIndex = -1;
+
+      // Transfer focus only when its current UI is being replaced. Automatic
+      // startup and late readiness must not pull users back from the page.
+      if (moveFocus) {
+        const target = state === "ready"
+          ? this.frame
+          : this.querySelector<HTMLElement>(state === "loading"
+            ? '[data-state-view="loading"]'
+            : state === "error" ? "[data-retry-demo]" : "[data-load-demo]");
+        target?.focus({ preventScroll: true });
+      }
     }
   }
 
@@ -239,6 +260,12 @@ const { id = "demo-terminal" } = Astro.props;
     height: 100%;
     border: 0;
     background: var(--color-offgray-1000);
+  }
+
+  /* Keep a measurable viewport while the WASI app starts. The covered frame
+     must be absent from keyboard/assistive navigation until it is ready. */
+  swift-tui-demo:not([data-state="ready"]) iframe {
+    visibility: hidden;
   }
 
   .demo-state {

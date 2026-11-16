@@ -31,6 +31,7 @@ headers in `public/_headers` also isolate the iframe.
 ```sh
 bun install
 bun run test           # all script tests, including adversarial fixtures
+bun run test:browser   # build + keyboard/iframe journeys in three browser engines
 bun run dev            # http://localhost:4321
 bun run build:wasm     # release WebExample, q11 Brotli wasm
 bun run build:wasm:dev # debug WebExample, q9 Brotli wasm
@@ -43,6 +44,14 @@ Script tests live directly under `scripts/` and end in `.test.ts`. The test
 command passes their paths explicitly: unrestricted discovery with Bun 1.3.14
 can leave spawned shell fixtures with invalid output descriptors on macOS
 (STUI-1403).
+
+Browser journeys in `e2e/` use the pinned Playwright Chromium, Firefox, and
+WebKit builds (`bunx playwright install chromium firefox webkit` once). They
+check the mobile disclosure, responsive focus recovery,
+no-JavaScript navigation, and live-demo focus through loading, readiness, and
+retry. The demo tests use a same-origin iframe fixture; they do not execute
+WASI. Run `bun run test:browser:built` to test an existing Astro build.
+Reports and failure artifacts stay in `../.build/site-browser-results/`.
 
 By default, wasm scripts fetch the tagged public WebExample input recorded in
 `../docs/releases.yml` into `../.build/public-inputs/`. Set `WEBEXAMPLE_DIR` to

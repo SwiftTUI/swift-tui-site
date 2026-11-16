@@ -19,15 +19,6 @@ const links = [
 ];
 ---
 
-{
-  /* Marks the document as script-capable before the header is parsed, so the
-     collapsed-panel styles only apply when the disclosure button can open it.
-     Without JS the nav degrades to a plain stacked list. */
-}
-<script is:inline>
-  document.documentElement.dataset.navEnhanced = "true";
-</script>
-
 <header class="site-header section" data-nav-open="false">
   <div class="swifttui-nav">
     <div class="swifttui-nav__side site-lead">
@@ -35,6 +26,18 @@ const links = [
         <Mark size={23} />
         <span class="swifttui-nav__wordmark">SwiftTUI</span>
       </a>
+      <button
+        class="swifttui-btn swifttui-btn--secondary swifttui-btn--sm nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-controls="site-nav"
+        aria-expanded="false"
+        aria-label="Open menu"
+        title="Open menu"
+      >
+        <Icon name="menu" />
+        <Icon name="x" />
+      </button>
       <nav class="site-nav" id="site-nav" aria-label="Primary">
         <ul>
           {
@@ -65,18 +68,6 @@ const links = [
       >
         <Icon name="sun" />
         <Icon name="moon" />
-      </button>
-      <button
-        class="swifttui-btn swifttui-btn--secondary swifttui-btn--sm nav-toggle"
-        id="nav-toggle"
-        type="button"
-        aria-controls="site-nav"
-        aria-expanded="false"
-        aria-label="Open menu"
-        title="Open menu"
-      >
-        <Icon name="menu" />
-        <Icon name="x" />
       </button>
     </div>
   </div>
@@ -186,8 +177,13 @@ const links = [
       border-top: var(--border-width) solid var(--border-default);
     }
 
+    :root[data-nav-enhanced="true"] .site-lead {
+      flex: 1;
+    }
+
     :root[data-nav-enhanced="true"] .nav-toggle {
       display: inline-flex;
+      margin-inline-start: auto;
     }
 
     :root[data-nav-enhanced="true"] .site-github {
@@ -198,6 +194,7 @@ const links = [
       height: var(--header-height);
       padding-block: 0;
       flex-wrap: nowrap;
+      gap: var(--space-1-5);
     }
 
     :root[data-nav-enhanced="true"] .site-nav {
@@ -259,6 +256,11 @@ const links = [
     const isCollapsed = () => getComputedStyle(toggle).display !== "none";
 
     const setOpen = (open: boolean) => {
+      const collapsed = isCollapsed();
+      if (!open && collapsed && nav.contains(document.activeElement)) {
+        toggle.focus({ preventScroll: true });
+      }
+      nav.inert = collapsed && !open;
       header.dataset.navOpen = open ? "true" : "false";
       toggle.setAttribute("aria-expanded", String(open));
       const label = open ? "Close menu" : "Open menu";
@@ -270,16 +272,45 @@ const links = [
     nav.addEventListener("click", (event) => {
       if ((event.target as Element | null)?.closest("a")) setOpen(false);
     });
-    document.addEventListener("keydown", (event) => {
+    header.addEventListener("keydown", (event) => {
       if (event.key !== "Escape" || !isOpen()) return;
+      event.preventDefault();
       setOpen(false);
-      toggle.focus();
+      toggle.focus({ preventScroll: true });
     });
     document.addEventListener("click", (event) => {
       if (isOpen() && !header.contains(event.target as Node)) setOpen(false);
     });
-    window.addEventListener("resize", () => {
-      if (isOpen() && !isCollapsed()) setOpen(false);
+    document.addEventListener("focusin", (event) => {
+      if (isOpen() && !header.contains(event.target as Node)) setOpen(false);
     });
+    header.addEventListener("focusout", (event) => {
+      // Some engines blur a newly hidden control before dispatching resize.
+      // Recover only that breakpoint-induced loss, never a deliberate Tab exit.
+      if (!event.relatedTarget) {
+        if (event.target === toggle && !isCollapsed()) {
+          setOpen(false);
+          nav.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
+          return;
+        }
+        if (nav.contains(event.target as Node) && isCollapsed() && !isOpen()) {
+          toggle.focus({ preventScroll: true });
+          return;
+        }
+      }
+      if (!header.contains(event.relatedTarget as Node | null)) setOpen(false);
+    });
+    window.addEventListener("resize", () => {
+      const collapsed = isCollapsed();
+      setOpen(collapsed && isOpen());
+      if (!collapsed && document.activeElement === toggle) {
+        nav.querySelector<HTMLAnchorElement>("a")?.focus({ preventScroll: true });
+      }
+    });
+
+    // Hide the mobile links only once their disclosure is actually wired.
+    // A failed script download leaves the ordinary navigation usable.
+    document.documentElement.dataset.navEnhanced = "true";
+    setOpen(false);
   })();
 </script>
