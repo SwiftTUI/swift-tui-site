@@ -193,6 +193,8 @@ jobs:
             ${{ runner.os }}-bun-site-
 
       - name: Install WASI SDKs for the site and its released WebExample
+        env:
+          SWIFTTUI_COUNTER_DEMO_REF: ${{ inputs.counter_demo_ref }}
         run: swift-tui-site/Scripts/install_wasm_sdks_ci.sh
 
       - name: Install Website deps

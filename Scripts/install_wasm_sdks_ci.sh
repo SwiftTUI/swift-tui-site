@@ -21,7 +21,12 @@ install_sdk() {
 }
 
 install_sdk "$site_version"
-# The site's published counter-demo input pins its own compiler and WASI SDK.
+# Charts and TerminalView 0.22.0 build their DocC archives with Swift 6.4.0.
+# An explicit counter preview may also select the 0.22.0 WASI application.
 if [[ "$site_version" != 6.4.0 ]]; then
-  install_sdk 6.4.0
+  if [[ -n "${SWIFTTUI_COUNTER_DEMO_REF:-}" ]]; then
+    install_sdk 6.4.0
+  else
+    swiftly install --assume-yes 6.4.0
+  fi
 fi
