@@ -134,6 +134,8 @@ jobs:
 
       - name: Install swiftly and Swift toolchain
         shell: bash
+        env:
+          SWIFT_VERSION: ${{ steps.swift.outputs.version }}
         run: |
           set -euo pipefail
           export SWIFTLY_HOME_DIR="$HOME/.local/share/swiftly"
@@ -153,8 +155,7 @@ jobs:
 
           . "${SWIFTLY_HOME_DIR}/env.sh"
           hash -r
-          swift_version="$(tr -d '[:space:]' < "$GITHUB_WORKSPACE/swift-tui-site/.swift-version")"
-          swiftly install --use --assume-yes "$swift_version"
+          swiftly install --use --assume-yes "$SWIFT_VERSION"
           swiftly list
           swiftly run swift --version
           echo "$SWIFTLY_BIN_DIR" >> "$GITHUB_PATH"
@@ -191,28 +192,8 @@ jobs:
             ${{ runner.os }}-bun-cfpages-
             ${{ runner.os }}-bun-site-
 
-      - name: Install wasm Swift SDK used by WebExample
-        shell: bash
-        env:
-          SWIFT_VERSION: ${{ steps.swift.outputs.version }}
-        run: |
-          set -euo pipefail
-          . "${SWIFTLY_HOME_DIR}/env.sh"
-          case "$SWIFT_VERSION" in
-            6.4.0)
-              WASM_SDK_CHECKSUM="f07b7be3c586d92d7a07051fc6d303b87ebea67eadc40640ba59d5a8b79aa86d"
-              ;;
-            *)
-              echo "::error::No pinned wasm SDK checksum for Swift ${SWIFT_VERSION}"
-              exit 1
-              ;;
-          esac
-          if ! swiftly run swift sdk list | grep -q "swift-${SWIFT_VERSION}-RELEASE_wasm"; then
-            swiftly run swift sdk install \
-              "https://download.swift.org/swift-${SWIFT_VERSION}-release/wasm-sdk/swift-${SWIFT_VERSION}-RELEASE/swift-${SWIFT_VERSION}-RELEASE_wasm.artifactbundle.tar.gz" \
-              --checksum "$WASM_SDK_CHECKSUM"
-          fi
-          swiftly run swift sdk list
+      - name: Install WASI SDKs for the site and its released WebExample
+        run: swift-tui-site/Scripts/install_wasm_sdks_ci.sh
 
       - name: Install Website deps
         shell: bash
