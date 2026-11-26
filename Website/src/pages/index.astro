@@ -1,71 +1,79 @@
 ---
+import CodeSnippet from "../components/CodeSnippet.astro";
+import DemoTerminal from "../components/DemoTerminal.astro";
 import Site from "../layouts/Site.astro";
-import Hero from "../components/Hero.astro";
-import NewsBar from "../components/NewsBar.astro";
-import GetStarted from "../components/GetStarted.astro";
-import WhySwiftTUI from "../components/WhySwiftTUI.astro";
-import Proof from "../components/Proof.astro";
-import Next from "../components/Next.astro";
-import "../styles/home.css";
 import { frameworkVersion } from "../lib/site-releases";
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const site = (import.meta.env.SITE ?? "https://swifttui.sh").replace(/\/$/, "");
-const canonical = `${site}${base}/`;
-const title = "SwiftTUI · Build terminal interfaces in Swift";
-// This string is what search results and link unfurls show (it is reused as
-// og:description, twitter:description and the JSON-LD description), so it
-// carries the core pitch only: terminal UIs, SwiftUI semantics, one binary,
-// try the demo. Host caveats live on the host repos, not here.
-const description =
-  "Build terminal user interfaces in Swift with views, state, focus, drawing, and animation. Compile native apps for macOS, Linux, and Windows, and share the same views with browser and native hosts. Try the live demo.";
-const keywords =
-  "Swift, SwiftUI, TUI, Terminal UI, terminal framework, declarative TUI, Swift 6, Swift package, macOS, Linux, Windows, WASI, OPTIONAL.DEV";
+const tagline = "SwiftUI semantics, drawn in terminal cells.";
+const counterViewSource = "https://github.com/SwiftTUI/swift-tui-counter-demo/blob/0.22.1/counter/Sources/CounterCore/CounterView.swift";
+const counterView = String.raw`import SwiftTUI
 
-const softwareSourceCodeJsonLd = {
+struct CounterView: View {
+  @State private var count = 0
+
+  var body: some View {
+    VStack(spacing: 1) {
+      TextFigure("\(count)", font: .future)
+        .frame(minWidth: 14, alignment: .center)
+      Button("Increment") {
+        count += 1
+      }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+  }
+}`;
+const project = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   name: "SwiftTUI",
-  description,
+  description: tagline,
   programmingLanguage: "Swift",
-  runtimePlatform:
-    "Swift 6.4, macOS 15+, Linux, Windows 10 1809+ / Server 2019+; also WASI (browser), iOS 18+ (SwiftUI host), Android arm64 preview",
   codeRepository: "https://github.com/SwiftTUI/swift-tui",
-  url: canonical,
   license: `https://github.com/SwiftTUI/swift-tui/blob/${frameworkVersion}/LICENSE`,
-  author: {
-    "@type": "Organization",
-    name: "OPTIONAL.DEV",
-    url: "https://optional.dev",
-  },
-  keywords: [
-    "Swift",
-    "SwiftUI",
-    "TUI",
-    "Terminal UI",
-    "Terminal framework",
-    "Declarative TUI",
-    "Swift Package",
-    "Swift 6",
-    "macOS",
-    "Linux",
-    "Windows",
-    "WASI",
-  ],
 };
 ---
 
-<Site title={title} description={description} path="/" keywords={keywords} bodyClass="home-page">
-  <script
-    slot="head"
-    is:inline
-    type="application/ld+json"
-    set:html={JSON.stringify(softwareSourceCodeJsonLd)}
-  />
-  <NewsBar />
-  <Hero />
-  <Proof />
-  <WhySwiftTUI />
-  <GetStarted />
-  <Next />
+<Site title="SwiftTUI" description={tagline} path="/">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(project)} />
+  <h1>{tagline}</h1>
+  <div class="counter-example" id="demo">
+    <DemoTerminal />
+    <CodeSnippet id="counter-excerpt" label="CounterView.swift on GitHub" sourceHref={counterViewSource} code={counterView} />
+  </div>
 </Site>
+
+<style>
+  .counter-example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    /* Heading, panel, and help text, then the stacked snippet's heading and panel. */
+    grid-template-rows: auto 1fr auto var(--space-6) auto 1fr;
+    column-gap: var(--space-6);
+  }
+
+  .counter-example > :global(.demo) {
+    display: grid;
+    grid-row: 1 / span 3;
+    grid-template-rows: auto 1fr auto;
+    grid-template-rows: subgrid;
+  }
+
+  .counter-example > :global(.code-snippet) {
+    display: grid;
+    grid-row: 5 / span 2;
+    grid-template-rows: auto 1fr;
+    grid-template-rows: subgrid;
+  }
+
+  @media (min-width: 52rem) {
+    .counter-example {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .counter-example > :global(.code-snippet) {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+</style>

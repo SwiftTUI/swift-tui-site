@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from "bun:test";
 import {
   chmod,
+  copyFile,
   mkdir,
   mkdtemp,
   readFile,
@@ -13,10 +14,6 @@ import { join, resolve } from "node:path";
 
 const websiteRoot = resolve(import.meta.dir, "..");
 const siteRoot = resolve(websiteRoot, "..");
-const defaultCounterDemoRoot = resolve(
-  siteRoot,
-  ".build/public-inputs/swift-tui-counter-demo",
-);
 const tempRoots: string[] = [];
 
 afterEach(async () => {
@@ -25,7 +22,6 @@ afterEach(async () => {
       .splice(0)
       .map((root) => rm(root, { recursive: true, force: true })),
   );
-  await rm(defaultCounterDemoRoot, { recursive: true, force: true });
 });
 
 test("overlay WebExample inputs install without a frozen lockfile", async () => {
@@ -56,28 +52,47 @@ test("plain WebExample overrides keep frozen lockfile installs", async () => {
   expect(log).toContain("args=install --frozen-lockfile");
 });
 
-test.each([undefined, "", "1.2.3+site.1"])("default checkout is recloned and frozen with ref override %j", async (refOverride) => {
-  const root = await realpath(
-    await mkdtemp(join(tmpdir(), "prepare-webexample-default-")),
-  );
-  tempRoots.push(root);
+test.each([undefined, "", "1.2.3+site.1"])(
+  "default checkout is recloned and frozen with ref override %j",
+  async (refOverride) => {
+    const root = await realpath(
+      await mkdtemp(join(tmpdir(), "prepare-webexample-default-")),
+    );
+    tempRoots.push(root);
 
-  const fakeBin = join(root, "bin");
-  const fakeGit = join(fakeBin, "git");
-  const fakeBun = join(fakeBin, "bun");
-  const logPath = join(root, "commands.log");
+    const fakeBin = join(root, "bin");
+    const fakeGit = join(fakeBin, "git");
+    const fakeBun = join(fakeBin, "bun");
+    const logPath = join(root, "commands.log");
 
-  await rm(defaultCounterDemoRoot, { recursive: true, force: true });
-  await mkdir(join(defaultCounterDemoRoot, "node_modules"), { recursive: true });
-  await mkdir(fakeBin, { recursive: true });
+    // The preparation script owns its checkout, so run it in a disposable site.
+    const fixtureWebsite = join(root, "Website");
+    const defaultCounterDemoRoot = join(
+      root,
+      ".build/public-inputs/swift-tui-counter-demo",
+    );
+    await mkdir(join(fixtureWebsite, "scripts"), { recursive: true });
+    await mkdir(join(root, "docs"), { recursive: true });
+    await copyFile(
+      join(websiteRoot, "scripts/prepare-webexample.ts"),
+      join(fixtureWebsite, "scripts/prepare-webexample.ts"),
+    );
+    await copyFile(
+      join(siteRoot, "docs/releases.yml"),
+      join(root, "docs/releases.yml"),
+    );
+    await mkdir(join(defaultCounterDemoRoot, "node_modules"), {
+      recursive: true,
+    });
+    await mkdir(fakeBin, { recursive: true });
 
-  await writeFile(
-    fakeGit,
-    `#!/usr/bin/env bash
+    await writeFile(
+      fakeGit,
+      `#!/usr/bin/env bash
 set -euo pipefail
 printf 'git %s\\n' "$*" >> "$FAKE_COMMAND_LOG"
 if [[ "$*" == "-C ${defaultCounterDemoRoot} rev-parse --show-toplevel" ]]; then
-  printf '${siteRoot}\\n'
+  printf '${root}\\n'
   exit 0
 fi
 if [[ "$1" == "clone" ]]; then
@@ -86,39 +101,47 @@ if [[ "$1" == "clone" ]]; then
 fi
 exit 0
 `,
-  );
+    );
 
-  await writeFile(
-    fakeBun,
-    `#!/usr/bin/env bash
+    await writeFile(
+      fakeBun,
+      `#!/usr/bin/env bash
 set -euo pipefail
 printf 'bun cwd=%s args=%s\\n' "$PWD" "$*" >> "$FAKE_COMMAND_LOG"
 `,
-  );
-  await chmod(fakeGit, 0o755);
-  await chmod(fakeBun, 0o755);
+    );
+    await chmod(fakeGit, 0o755);
+    await chmod(fakeBun, 0o755);
 
-  const result = runPrepareWebExample({
-    env: {
-      PATH: `${fakeBin}:${process.env.PATH ?? ""}`,
-      FAKE_COMMAND_LOG: logPath,
-      ...(refOverride === undefined ? {} : { SWIFTTUI_COUNTER_DEMO_REF: refOverride }),
-    },
-  });
+    const result = runPrepareWebExample({
+      cwd: fixtureWebsite,
+      env: {
+        PATH: `${fakeBin}:${process.env.PATH ?? ""}`,
+        FAKE_COMMAND_LOG: logPath,
+        ...(refOverride === undefined
+          ? {}
+          : { SWIFTTUI_COUNTER_DEMO_REF: refOverride }),
+      },
+    });
 
-  expect(result.exitCode).toBe(0);
-  const log = await readFile(logPath, "utf8");
-  const releases = await readFile(join(siteRoot, "docs/releases.yml"), "utf8");
-  const selectedRef = refOverride || releases.match(/^\s*counterDemoRef:\s*(\S+)\s*$/m)?.[1];
-  expect(selectedRef).toBeDefined();
-  expect(log).toContain(
-    `git clone --depth 1 --branch ${selectedRef} https://github.com/SwiftTUI/swift-tui-counter-demo.git`,
-  );
-  expect(log).not.toContain(`git -C ${defaultCounterDemoRoot} fetch`);
-  expect(log).toContain(
-    `bun cwd=${defaultCounterDemoRoot} args=install --frozen-lockfile`,
-  );
-});
+    expect(result.exitCode).toBe(0);
+    const log = await readFile(logPath, "utf8");
+    const releases = await readFile(
+      join(siteRoot, "docs/releases.yml"),
+      "utf8",
+    );
+    const selectedRef =
+      refOverride || releases.match(/^\s*counterDemoRef:\s*(\S+)\s*$/m)?.[1];
+    expect(selectedRef).toBeDefined();
+    expect(log).toContain(
+      `git clone --depth 1 --branch ${selectedRef} https://github.com/SwiftTUI/swift-tui-counter-demo.git`,
+    );
+    expect(log).not.toContain(`git -C ${defaultCounterDemoRoot} fetch`);
+    expect(log).toContain(
+      `bun cwd=${defaultCounterDemoRoot} args=install --frozen-lockfile`,
+    );
+  },
+);
 
 async function makeFixture(): Promise<{
   counterDemoRoot: string;
@@ -160,11 +183,12 @@ set -euo pipefail
 }
 
 function runPrepareWebExample(options: {
+  cwd?: string;
   env: Record<string, string>;
 }): Bun.SyncSubprocess<"pipe", "pipe"> {
   return Bun.spawnSync({
     cmd: [process.execPath, "run", "scripts/prepare-webexample.ts"],
-    cwd: websiteRoot,
+    cwd: options.cwd ?? websiteRoot,
     env: options.env,
     stdout: "pipe",
     stderr: "pipe",

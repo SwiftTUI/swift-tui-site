@@ -22,24 +22,20 @@ const { id = "demo-terminal" } = Astro.props;
 ---
 
 <section class="demo" id={id} aria-label="Live SwiftTUI counter">
-  <header class="demo-head">
-    <div>
-      <strong>Live demo</strong>
-      <span>A real SwiftTUI app in your browser</span>
-    </div>
-    <a href={webExampleHref}>Open separately</a>
+  <header class="demo-heading page-heading">
+    <h2>Counter demo</h2>
+    {!showDevFallback && <a href={webExampleHref}>Open separately</a>}
   </header>
 
   {
     showDevFallback ? (
       <div class="demo-fallback" role="status">
-        <p class="demo-fallback__label">Local WASI artifact not built</p>
-        <strong>The counter is composed during the full site build.</strong>
+        <strong>Build the counter to run it locally.</strong>
         <p>
           Run <code>bun run build:wasm:dev</code> in <code>Website/</code>, then reload this page.
         </p>
-        <a class="swifttui-btn swifttui-btn--secondary" href={sourceHref} rel="noreferrer noopener">
-          Inspect the browser host source
+        <a href={sourceHref} rel="noreferrer noopener">
+          View counter source
         </a>
       </div>
     ) : (
@@ -52,8 +48,7 @@ const { id = "demo-terminal" } = Astro.props;
         />
 
         <div class="demo-state demo-state--idle" data-state-view="idle">
-          <p>A real SwiftTUI app, running live in your browser.</p>
-          <button class="swifttui-btn swifttui-btn--primary" type="button" data-load-demo>
+          <button type="button" data-load-demo>
             Load live counter
           </button>
         </div>
@@ -66,18 +61,16 @@ const { id = "demo-terminal" } = Astro.props;
           aria-live="polite"
           tabindex="-1"
         >
-          <span class="loading-mark" aria-hidden="true" />
           <p>Starting the WASI runtime</p>
         </div>
 
         <div class="demo-state demo-state--error" data-state-view="error" hidden role="alert">
           <strong>The live frame did not start.</strong>
-          <p>The source and static site remain available.</p>
-          <div class="button-row">
-            <button class="swifttui-btn swifttui-btn--primary" type="button" data-retry-demo>
+          <div class="demo-actions">
+            <button type="button" data-retry-demo>
               Retry
             </button>
-            <a class="swifttui-btn swifttui-btn--secondary" href={sourceHref} rel="noreferrer noopener">
+            <a href={sourceHref} rel="noreferrer noopener">
               View source
             </a>
           </div>
@@ -86,9 +79,9 @@ const { id = "demo-terminal" } = Astro.props;
     )
   }
 
-  <footer class="demo-foot">
-    <span>Click <strong>Increment</strong>, or focus the demo and press <kbd>Space</kbd>.</span>
-  </footer>
+  {!showDevFallback && (
+    <p class="demo-foot">Click <strong>Increment</strong>, or focus the demo and press <kbd>Space</kbd>.</p>
+  )}
 </section>
 
 <script>
@@ -190,206 +183,39 @@ const { id = "demo-terminal" } = Astro.props;
 </script>
 
 <style>
-  /* The terminal itself is dark in both themes: it is a screen, not a card. */
-  .demo {
+  .demo-heading { margin-block-end: var(--space-3); }
+
+  swift-tui-demo, .demo-fallback {
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    min-height: 100%;
-    background: var(--color-offgray-1000);
-    color: var(--color-offgray-100);
-  }
-
-  .demo-head,
-  .demo-foot {
-    font-size: 12px;
-    line-height: 16px;
-  }
-
-  .demo-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    min-height: var(--space-12);
-    padding: var(--space-2) var(--space-4);
-    border-bottom: var(--border-width) solid var(--color-offgray-900);
-  }
-
-  .demo-head > div {
-    display: grid;
-  }
-
-  .demo-head strong {
-    color: var(--color-white);
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-
-  .demo-head span {
-    color: var(--color-offgray-400);
-  }
-
-  .demo-head a {
-    color: var(--color-accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: var(--divider-accent);
-    white-space: nowrap;
-  }
-
-  .demo-head a:hover {
-    text-decoration-style: double;
-    text-decoration-color: currentColor;
-  }
-
-  swift-tui-demo {
     position: relative;
-    display: block;
     min-height: var(--demo-canvas-height);
-    overflow: hidden;
     background: var(--color-offgray-1000);
+    color: var(--color-white);
+    color-scheme: dark;
   }
 
   swift-tui-demo iframe {
     position: absolute;
     inset: 0;
-    display: block;
     width: 100%;
     height: 100%;
     border: 0;
-    background: var(--color-offgray-1000);
   }
 
-  /* Keep a measurable viewport while the WASI app starts. The covered frame
-     must be absent from keyboard/assistive navigation until it is ready. */
-  swift-tui-demo:not([data-state="ready"]) iframe {
-    visibility: hidden;
-  }
+  swift-tui-demo:not([data-state="ready"]) iframe { visibility: hidden; }
 
-  .demo-state {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    display: grid;
-    place-content: center;
-    justify-items: start;
-    gap: var(--space-4);
-    padding: var(--space-6);
-    background: var(--color-offgray-1000);
-  }
-
-  .demo-state[hidden] {
-    display: none;
-  }
-
-  .demo-state p,
-  .demo-state strong {
-    max-width: 32ch;
-  }
-
-  .demo-state strong {
-    color: var(--color-white);
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 16.8px;
-  }
-
-  .demo-state p {
-    color: var(--color-offgray-300);
-    font-size: 14px;
-  }
-
-  .demo-state--loading {
-    justify-items: center;
-  }
-
-  .loading-mark {
-    width: var(--space-6);
-    height: 2px;
-    background: var(--color-accent);
-    animation: loading 1s ease-in-out infinite alternate;
-    transform-origin: left center;
-  }
-
-  @keyframes loading {
-    from {
-      opacity: 0.35;
-      transform: scaleX(0.25);
-    }
-    to {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-  }
-
-  .demo-fallback {
-    display: grid;
+  .demo-state, .demo-fallback {
     align-content: center;
-    justify-items: start;
+    justify-items: center;
     gap: var(--space-3);
-    min-height: var(--demo-canvas-height);
-    padding: var(--space-6);
+    padding: var(--space-4);
+    text-align: center;
   }
 
-  .demo-fallback p,
-  .demo-fallback strong {
-    max-width: 44ch;
-  }
-
-  .demo-fallback strong {
-    color: var(--color-white);
-    font-family: var(--font-serif);
-    font-weight: 400;
-  }
-
-  .demo-fallback p {
-    color: var(--color-offgray-300);
-  }
-
-  .demo-fallback__label {
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .demo-fallback code {
-    background: var(--color-offgray-900);
-    color: var(--color-offgray-100);
-  }
-
-  .demo-foot {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1-5) var(--space-4);
-    padding: var(--space-2) var(--space-4);
-    border-top: var(--border-width) solid var(--color-offgray-900);
-    font-family: var(--font-mono);
-    font-size: var(--meta-size);
-    color: var(--color-offgray-300);
-    min-height: var(--control-height);
-    align-items: center;
-  }
-
-  .demo-foot strong { color: inherit; }
-
-  @media (max-width: 599px) {
-    swift-tui-demo,
-    .demo-fallback {
-      min-height: var(--demo-canvas-height);
-    }
-
-    .demo-foot {
-      display: grid;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .loading-mark {
-      animation: none;
-    }
-  }
+  .demo-state:not([hidden]) { display: grid; }
+  .demo-state p, .demo-fallback p { margin: 0; }
+  .demo-fallback a, .demo-actions a { color: var(--color-accent); }
+  .demo-actions { display: flex; align-items: center; gap: var(--space-4); }
+  .demo button { font: inherit; }
+  .demo-foot { margin-block-start: var(--space-2); font-size: var(--body-copy-size); }
 </style>

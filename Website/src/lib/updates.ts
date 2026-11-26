@@ -13,3 +13,12 @@ export function updatePath(id: string) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   return `${base}/updates/${id}/`;
 }
+
+export function formatUpdateDate(date: Date) {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}

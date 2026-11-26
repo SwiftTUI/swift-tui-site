@@ -59,8 +59,7 @@ resolves it the same way.
 [`docs/docc-repos.yml`](docs/docc-repos.yml) lists the DocC inputs.
 [`docs/releases.yml`](docs/releases.yml) selects the showcased framework,
 libraries, hosts, and applications separately. The site's own version belongs
-to `Website/package.json`; the footer labels framework and site versions and
-links the framework's selected changelog. The `current.counterDemoRef`
+to `Website/package.json`. The `current.counterDemoRef`
 source tag is selected separately so a demo packaging repair can ship without
 republishing the framework. Local builds and deployments use that pin by
 default; the optional `counter_demo_ref` workflow input overrides it.

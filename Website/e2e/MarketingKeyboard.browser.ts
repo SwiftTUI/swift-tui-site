@@ -3,80 +3,46 @@ import { expect, type Page, test } from "@playwright/test";
 test.describe("navigation", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("opening the menu puts its links next in tab order and Escape returns focus", async ({
+  test("the skip link and primary links work on narrow screens", async ({
     page,
-    browserName,
   }) => {
-    // WebKit's default keyboard policy uses Option+Tab to include links.
-    const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
     await page.goto("/");
-    const toggle = page.locator("#nav-toggle");
-    const nav = page.getByRole("navigation", { name: "Primary" });
-    await toggle.focus();
+    await page.getByRole("link", { name: "Skip to content" }).focus();
     await page.keyboard.press("Enter");
-    await page.keyboard.press(tab);
-    await expect(
-      nav.getByRole("link", { name: "Demo", exact: true }),
-    ).toBeFocused();
-    await page.keyboard.press(`Shift+${tab}`);
-    await expect(toggle).toBeFocused();
-    await page.keyboard.press(tab);
-    await page.keyboard.press("Escape");
-    await expect(toggle).toBeFocused();
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await expect(page.locator("#site-nav")).toHaveJSProperty("inert", true);
-    await page.keyboard.press(tab);
-    await expect(page.locator("#theme-toggle")).toBeFocused();
-  });
+    await expect(page.getByRole("main")).toBeFocused();
 
-  test("leaving navigation closes the panel without pulling focus back", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: "Open menu" }).click();
-    const outside = page.getByRole("link", {
-      name: "Open separately",
-      exact: true,
-    });
-    await outside.focus();
-    await expect(page.locator("#nav-toggle")).toHaveAttribute(
-      "aria-expanded",
-      "false",
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    await nav.getByRole("link", { name: "Documentation" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Documentation",
     );
-    await expect(outside).toBeFocused();
-  });
-
-  test("breakpoint changes preserve a visible focus target", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    const toggle = page.locator("#nav-toggle");
-    const demo = page
-      .locator("#site-nav")
-      .getByRole("link", { name: "Demo", exact: true });
-    await toggle.focus();
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await expect(demo).toBeFocused();
-    await expect(page.locator("#site-nav")).toHaveJSProperty("inert", false);
-    await page.setViewportSize({ width: 390, height: 844 });
-    await expect(toggle).toBeFocused();
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
-  });
-
-  test("navigation remains usable without JavaScript", async ({ browser }) => {
-    const context = await browser.newContext({
-      javaScriptEnabled: false,
-      viewport: { width: 390, height: 844 },
-    });
-    const page = await context.newPage();
-    await page.goto("http://127.0.0.1:4326/");
-    await expect(page.locator("#nav-toggle")).toBeHidden();
     await expect(
-      page
-        .getByRole("navigation", { name: "Primary" })
-        .getByRole("link", { name: "Docs", exact: true }),
-    ).toBeVisible();
-    await context.close();
+      nav.getByRole("link", { name: "Documentation" }),
+    ).toHaveAttribute("aria-current", "page");
+    await expect(
+      page.getByRole("link", { name: "SwiftTUI Charts" }),
+    ).toHaveAttribute("href", "/docs/charts/documentation/swifttuicharts");
+  });
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false });
+    test("primary and community links stay available", async ({ page }) => {
+      await page.goto("/");
+      await expect(
+        page.getByRole("link", { name: "GitHub", exact: true }),
+      ).toBeVisible();
+      await expect(page.getByRole("link", { name: "Discord" })).toBeVisible();
+      await page.getByRole("link", { name: "Updates" }).click();
+      await expect(page.getByRole("link", { name: "Updates" })).toHaveAttribute(
+        "aria-current",
+        "page",
+      );
+      await page.locator(".update-list a").first().click();
+      await expect(
+        page.getByRole("link", { name: "All updates" }),
+      ).toBeVisible();
+    });
   });
 });
 

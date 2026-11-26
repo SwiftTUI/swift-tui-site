@@ -1,4 +1,3 @@
-import { defineConfig } from "astro/config";
 import {
   closeSync,
   createReadStream,
@@ -9,6 +8,7 @@ import {
 } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { defineConfig } from "astro/config";
 
 // Deployed to Cloudflare Pages at the project root. CI overrides ASTRO_SITE
 // to the canonical URL (pages.dev or a custom domain via the
@@ -17,12 +17,10 @@ const site = process.env.ASTRO_SITE ?? "http://localhost:4321";
 const base = process.env.ASTRO_BASE ?? "/";
 const webExampleRoute = "/webexample";
 const websiteRoot = fileURLToPath(new URL(".", import.meta.url));
-const webExampleDir = process.env.WEBEXAMPLE_DIR ?? "../.build/public-inputs/swift-tui-counter-demo/WebExample";
-const webExampleRoot = resolve(
-  websiteRoot,
-  webExampleDir,
-  "pages-dist"
-);
+const webExampleDir =
+  process.env.WEBEXAMPLE_DIR ??
+  "../.build/public-inputs/swift-tui-counter-demo/WebExample";
+const webExampleRoot = resolve(websiteRoot, webExampleDir, "pages-dist");
 const isolationHeaders = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -40,7 +38,7 @@ export default defineConfig({
     server: {
       headers: isolationHeaders,
     },
-    plugins: [localWebExamplePlugin()],
+    plugins: [localArtifactsPlugin()],
     // The /domrenderer demo spawns the @swifttui/web WASI scene worker as a
     // module worker (`?worker&url`); the worker chunk must stay ESM.
     worker: {
@@ -52,10 +50,27 @@ export default defineConfig({
   },
 });
 
-function localWebExamplePlugin() {
+function localArtifactsPlugin() {
   return {
-    name: "local-webexample-mount",
-    configureServer(server) {
+    name: "local-site-artifacts",
+    async configureServer(server) {
+      const { default: sirv } = await import("sirv");
+      const docsRoot = resolve(websiteRoot, "dist/docs");
+      const serveDocs = sirv(docsRoot, { dev: true });
+      server.middlewares.use(
+        `${base.replace(/\/$/, "")}/docs`,
+        (request, response, next) => {
+          if (existsSync(resolve(docsRoot, "index.html"))) {
+            return serveDocs(request, response, next);
+          }
+          // Astro-only checkouts can still follow the same documentation links.
+          response.writeHead(302, {
+            Location: `https://swifttui.sh/docs${request.url}`,
+          });
+          response.end();
+        },
+      );
+
       server.middlewares.use((request, response, next) => {
         for (const [header, value] of Object.entries(isolationHeaders)) {
           response.setHeader(header, value);
@@ -63,8 +78,8 @@ function localWebExamplePlugin() {
 
         const url = new URL(request.url ?? "/", "http://localhost");
         if (
-          url.pathname !== webExampleRoute
-          && !url.pathname.startsWith(`${webExampleRoute}/`)
+          url.pathname !== webExampleRoute &&
+          !url.pathname.startsWith(`${webExampleRoute}/`)
         ) {
           next();
           return;
@@ -77,11 +92,15 @@ function localWebExamplePlugin() {
           return;
         }
 
-        const filePath = resolveWebExamplePath(url.pathname.slice(`${webExampleRoute}/`.length));
+        const filePath = resolveWebExamplePath(
+          url.pathname.slice(`${webExampleRoute}/`.length),
+        );
         if (!filePath || !existsSync(filePath)) {
           response.statusCode = 404;
           response.setHeader("Content-Type", "text/plain; charset=utf-8");
-          response.end("WebExample artifact not found. Run `bun run build:wasm:dev` in Website/.");
+          response.end(
+            "WebExample artifact not found. Run `bun run build:wasm:dev` in Website/.",
+          );
           return;
         }
 
@@ -90,7 +109,7 @@ function localWebExamplePlugin() {
           const indexPath = resolveWebExamplePath(
             `${url.pathname
               .slice(`${webExampleRoute}/`.length)
-              .replace(/\/?$/, "/")}index.html`
+              .replace(/\/?$/, "/")}index.html`,
           );
           if (!indexPath || !existsSync(indexPath)) {
             response.statusCode = 404;
@@ -116,7 +135,10 @@ function resolveWebExamplePath(pathname) {
   }
 
   const filePath = resolve(webExampleRoot, decodedPathname || "index.html");
-  if (filePath === webExampleRoot || filePath.startsWith(`${webExampleRoot}${sep}`)) {
+  if (
+    filePath === webExampleRoot ||
+    filePath.startsWith(`${webExampleRoot}${sep}`)
+  ) {
     return filePath;
   }
   return undefined;
@@ -125,9 +147,15 @@ function resolveWebExamplePath(pathname) {
 function serveFile(filePath, response) {
   response.statusCode = 200;
   response.setHeader("Content-Type", contentTypeForPath(filePath));
-  if (filePath.endsWith("/TerminalApp/dist/assets/app.wasm") && isBrotliCompressedWasm(filePath)) {
+  if (
+    filePath.endsWith("/TerminalApp/dist/assets/app.wasm") &&
+    isBrotliCompressedWasm(filePath)
+  ) {
     response.setHeader("Content-Encoding", "br");
-    response.setHeader("Cache-Control", "public, max-age=31536000, immutable, no-transform");
+    response.setHeader(
+      "Cache-Control",
+      "public, max-age=31536000, immutable, no-transform",
+    );
   }
 
   createReadStream(filePath).pipe(response);
@@ -139,10 +167,10 @@ function isBrotliCompressedWasm(filePath) {
     const magic = Buffer.alloc(4);
     readSync(descriptor, magic, 0, magic.length, 0);
     return !(
-      magic[0] === 0x00
-      && magic[1] === 0x61
-      && magic[2] === 0x73
-      && magic[3] === 0x6d
+      magic[0] === 0x00 &&
+      magic[1] === 0x61 &&
+      magic[2] === 0x73 &&
+      magic[3] === 0x6d
     );
   } finally {
     closeSync(descriptor);

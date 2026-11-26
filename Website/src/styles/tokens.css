@@ -220,6 +220,11 @@
   --code-size: 0.8125rem;
   --meta-size: 0.75rem;
   --demo-canvas-height: 240px;
+  --site-gutter: clamp(var(--space-4), 3vw, var(--space-12));
+  --site-paper: light-dark(var(--page), #111216);
+  --site-ink: light-dark(var(--color-ink), var(--color-offgray-100));
+  --site-link: light-dark(var(--color-accent-700), var(--color-accent));
+  --site-rule: light-dark(var(--color-offgray-100), var(--color-offgray-900));
   --source-max-height: 30rem;
   --focus-outline-width: 3px; /* focus-visible outline width. */
   --focus-outline-offset: 2px; /* focus-visible outline offset. */

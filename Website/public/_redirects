@@ -22,13 +22,19 @@
 /docs/terminal-view/documentation /docs/terminal-view/ 200
 /docs/terminal-view/documentation/* /docs/terminal-view/ 200
 
-# The dedicated Sextant product page was retired; Sextant is now one of the
-# example tiles on /showcase/. Keep the previously published URL working.
-/sextant /showcase/ 301
-/sextant/* /showcase/ 301
+# Previously published marketing pages.
+/pipeline /docs/documentation/swifttuiruntime/runtime-render-pipeline 301
+/pipeline/* /docs/documentation/swifttuiruntime/runtime-render-pipeline 301
+/differences-from-swiftui /docs/documentation/swifttuiviews/coming-from-swiftui 301
+/differences-from-swiftui/* /docs/documentation/swifttuiviews/coming-from-swiftui 301
+/capabilities /guides/ 301
+/capabilities/* /guides/ 301
+/compare /guides/ 301
+/compare/* /guides/ 301
+/showcase https://github.com/SwiftTUI/swift-tui-examples 301
+/showcase/* https://github.com/SwiftTUI/swift-tui-examples 301
+/sextant https://github.com/SwiftTUI/swift-tui-examples/tree/main/sextant 301
+/sextant/* https://github.com/SwiftTUI/swift-tui-examples/tree/main/sextant 301
 
-# The /pipeline/ walkthrough cites swift-tui source files with repo-relative
-# links (e.g. ../../swift-tui/Sources/...), which resolve to /swift-tui/... at
-# the origin root. Route those to the source on GitHub so the citations work on
-# the deployed site without rewriting the walkthrough's script.
+# Source URLs cited by the former pipeline walkthrough.
 /swift-tui/* https://github.com/SwiftTUI/swift-tui/blob/main/:splat 302

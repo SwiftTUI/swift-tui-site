@@ -1,58 +1,102 @@
 ---
 import { Code } from "astro:components";
-import "../styles/code-snippet.css";
 
 interface Props {
   id: string;
-  code: string;
   label: string;
-  lang?: "swift" | "bash";
+  sourceHref: string;
+  code: string;
 }
-const { id, code, label, lang = "swift" } = Astro.props;
+
+const { id, label, sourceHref, code } = Astro.props;
 ---
 
-<div class="code-snippet">
-  <div class="snippet-head">
-    <span id={`${id}-label`} class="pane-label">{label}</span>
-    <button type="button" class="snippet-copy" data-copy-target={id} hidden aria-label={`Copy ${label}`}>
-      <span data-copy-label>Copy</span>
-    </button>
-    <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
-  </div>
-  <div id={id} class="snippet-code" role="region" aria-labelledby={`${id}-label`} tabindex="0">
-    <Code code={code} lang={lang} theme="css-variables" />
-  </div>
-</div>
+<figure class="code-snippet">
+  <figcaption>
+    <a id={`${id}-label`} href={sourceHref}>{label}</a>
+    <span role="status"></span>
+    <button type="button" command="--copy" commandfor={id} hidden>Copy</button>
+  </figcaption>
+  <Code id={id} code={code} lang="swift" theme="css-variables"
+    role="region" aria-labelledby={`${id}-label`} tabindex="0" />
+</figure>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>("[data-copy-target]").forEach((button) => {
-    button.hidden = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    button.addEventListener("click", async () => {
-      const container = document.getElementById(button.dataset.copyTarget ?? "");
-      const code = container?.querySelector("code");
-      const label = button.querySelector("[data-copy-label]");
-      const status = button.parentElement?.querySelector("[data-copy-status]");
-      if (!code || !label || !status) return;
-      if (timer !== undefined) clearTimeout(timer);
+  for (const snippet of document.querySelectorAll(".code-snippet")) {
+    const button = snippet.querySelector("button");
+    const pre = snippet.querySelector("pre");
+    const status = snippet.querySelector('[role="status"]');
+    if (!button || !pre || !status) continue;
+    let timer: ReturnType<typeof setTimeout>;
+
+    const copy = async () => {
+      clearTimeout(timer);
       try {
-        await navigator.clipboard.writeText(code.textContent ?? "");
-        label.textContent = "Copied";
-        status.textContent = "Copied to clipboard.";
+        await navigator.clipboard.writeText(pre.textContent ?? "");
+        status.textContent = "Copied";
       } catch {
-        const selection = window.getSelection();
+        pre.focus();
         const range = document.createRange();
-        range.selectNodeContents(code);
+        range.selectNodeContents(pre);
+        const selection = window.getSelection();
         selection?.removeAllRanges();
         selection?.addRange(range);
-        container?.focus();
-        label.textContent = "Select & copy";
-        status.textContent = "Clipboard unavailable. The code is selected; use your device’s copy command.";
+        status.textContent = "Code selected. Use your copy shortcut.";
       }
-      timer = setTimeout(() => {
-        label.textContent = "Copy";
-        status.textContent = "";
-      }, 4000);
-    });
-  });
+      timer = setTimeout(() => { status.textContent = ""; }, 4000);
+    };
+
+    if ("CommandEvent" in window) pre.addEventListener("command", copy);
+    else button.addEventListener("click", copy);
+    button.hidden = false;
+  }
 </script>
+
+<style>
+  .code-snippet {
+    min-width: 0;
+    margin: 0;
+    --astro-code-foreground: var(--site-ink);
+    --astro-code-background: var(--site-paper);
+    --astro-code-token-constant: var(--site-link);
+    --astro-code-token-string: var(--site-ink);
+    --astro-code-token-keyword: var(--site-link);
+    --astro-code-token-parameter: var(--site-ink);
+    --astro-code-token-function: var(--site-link);
+    --astro-code-token-string-expression: var(--site-ink);
+    --astro-code-token-punctuation: var(--site-ink);
+  }
+
+  figcaption {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-3);
+    min-height: calc(var(--feature-title-size) * 1.2);
+  }
+
+  [role="status"] { margin-inline-start: auto; }
+
+  button {
+    font: inherit;
+    color: var(--site-link);
+    background: none;
+    border: 0;
+    padding: 0 var(--space-1);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .code-snippet :global(pre) {
+    overflow-x: auto;
+    margin: 0;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--site-rule);
+    font-family: var(--font-mono);
+    font-size: var(--code-size);
+    line-height: 1.7;
+  }
+  .code-snippet :global(code) { font: inherit; }
+
+</style>

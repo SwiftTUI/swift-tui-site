@@ -1,11 +1,9 @@
 ---
 import SiteIcons from "./SiteIcons.astro";
-import ThemeScript from "./ThemeScript.astro";
 import { pageDark, pageLight } from "../lib/theme";
 
 // Everything every page puts in <head>: the document title and description,
-// the canonical URL, the social card, the theme colours, the pre-paint theme
-// script and the icons. Pages add page-specific tags through the `head` slot
+// the canonical URL, the social card, the theme colours, and the icons. Pages add page-specific tags through the `head` slot
 // of the Site layout.
 interface Props {
   title: string;
@@ -44,7 +42,7 @@ const ogImage = `${site}${base}/og.png`;
 {noindex && <meta name="robots" content="noindex" />}
 <meta name="theme-color" content={pageLight} media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content={pageDark} media="(prefers-color-scheme: dark)" />
-<ThemeScript />
+<meta name="color-scheme" content="light dark" />
 <link rel="canonical" href={canonical} />
 <link rel="alternate" type="application/rss+xml" title="SwiftTUI Updates" href={`${site}${base}/updates/rss.xml`} />
 <meta property="og:title" content={title} />

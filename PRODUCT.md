@@ -17,13 +17,13 @@ The SwiftTUI website helps developers choose and use a Swift framework for build
 
 ## Positioning
 
-SwiftTUI lets developers describe a terminal interface as a tree of Swift views. When tracked state changes, the runtime updates the dependent views and emits the cells that changed. The live counter makes that relationship observable in a browser. The GIF Editor, Terminal Workspace, and csvui examples show what the same programming model supports in larger applications.
+SwiftTUI lets developers describe a terminal interface as a tree of Swift views. When tracked state changes, the runtime updates the dependent views and emits the cells that changed. The live counter makes that relationship observable in a browser.
 
 ## Operating Context
 
-- Developers can try the counter before installing a toolchain, inspect its Swift source, then use Swift Package Manager to run it on macOS, Linux, or Windows.
-- Framework comparisons cover practical choices such as input handling, rendering, and deployment. The SwiftUI primer explains cell-based layout and keyboard focus for people coming from Apple platforms.
-- Developers can share views and state with browser and native hosts. Host-specific guides describe input, platform requirements, and preview features.
+Developers can try the counter before installing a toolchain, open the
+DocC index to browse guides and APIs, and follow releases in Updates.
+GitHub provides the framework source, and Discord connects the community.
 
 ## Capabilities and Constraints
 
@@ -35,10 +35,9 @@ SwiftTUI lets developers describe a terminal interface as a tree of Swift views.
 
 | Developer question | Evidence |
 | --- | --- |
-| What happens when state changes? | [Interactive counter and Swift source](Website/src/components/Hero.astro), [local run commands](Website/src/components/GetStarted.astro) |
-| Has someone built a tool like mine? | [Maintained example apps and source links](Website/src/pages/showcase.astro), [application screenshots](Website/public/showcase/) |
-| How does it compare with the framework I use? | [Framework comparison with dated primary sources](Website/src/pages/compare.astro), [differences from SwiftUI](Website/src/pages/differences-from-swiftui.astro) |
-| Where can I find the API for my next step? | [Task guides and DocC entry points](Website/src/pages/guides.astro) |
+| What happens when state changes? | [Interactive counter](Website/src/components/DemoTerminal.astro) |
+| Where are the guides and APIs? | [DocC index](Website/src/pages/guides.astro) |
+| What's changed? | [Updates](Website/src/content/updates/) |
 
 ## Product Principles
 
@@ -48,4 +47,4 @@ SwiftTUI lets developers describe a terminal interface as a tree of Swift views.
 
 ## Accessibility & Inclusion
 
-Keep navigation usable by keyboard and available when JavaScript is disabled. Preserve focus through mobile menu changes and the demo’s loading, ready, and retry states. A demo that finishes loading after a visitor has moved on must leave focus with the visitor. These behaviors have [browser regression coverage](Website/e2e/MarketingKeyboard.browser.ts).
+Keep navigation usable by keyboard and available when JavaScript is disabled. Preserve focus through the demo’s loading, ready, and retry states. A demo that finishes loading after a visitor has moved on must leave focus with the visitor. These behaviors have [browser regression coverage](Website/e2e/MarketingKeyboard.browser.ts).

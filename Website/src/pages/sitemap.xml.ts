@@ -5,11 +5,8 @@ const pages = [
   ["/", "weekly", "1.0"],
   ["/guides/", "weekly", "0.9"],
   ["/docs/documentation/", "weekly", "0.8"],
-  ["/docs/charts/documentation/", "weekly", "0.7"],
-  ["/pipeline/", "monthly", "0.7"],
-  ["/differences-from-swiftui/", "monthly", "0.7"],
-  ["/showcase/", "monthly", "0.8"],
-  ["/compare/", "monthly", "0.7"],
+  ["/docs/charts/documentation/swifttuicharts", "weekly", "0.7"],
+  ["/docs/terminal-view/documentation/", "weekly", "0.7"],
   ["/updates/", "weekly", "0.8"],
 ] as const;
 
