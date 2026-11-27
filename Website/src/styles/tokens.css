@@ -212,29 +212,36 @@
   --border-double-width: 3px; /* A double rule (═ ║): stroke, gap, stroke at 1:1:1, which is exactly how `border-style: double` paints 3px. */
   --header-height: 57px; /* Sticky header height. */
   --control-height: 44px; /* Minimum height for site actions and touch targets. */
-  --home-hero-size: clamp(2.75rem, 1.5rem + 4.65vw, 6rem);
-  --mobile-hero-size: clamp(2rem, 1rem + 6.5vw, 3rem);
-  --section-title-size: clamp(2rem, 1.45rem + 2.5vw, 3.75rem);
+  --home-hero-size: clamp(2.125rem, 0.875rem + 6.25vw, 5.25rem);
+  --hero-support-size: 0.74em;
+  --section-title-size: clamp(1.875rem, 1.45rem + 1.5vw, 2.75rem);
   --feature-title-size: 1.5rem;
   --card-title-size: 1.125rem;
   --body-copy-size: 0.9375rem;
   --code-size: 0.8125rem;
+  --source-size: clamp(0.875rem, 0.825rem + 0.2vw, 0.96875rem);
+  --code-continuation: 2ch;
   --meta-size: 0.75rem;
   --demo-canvas-height: 240px;
   --site-gutter: clamp(var(--space-4), 4vw, var(--space-16));
   --section-gap: clamp(var(--space-8), 4.5vw, var(--space-16));
   --panel-padding: clamp(var(--space-3), 1.7vw, var(--space-6));
-  --display-tracking: -0.04em;
-  --heading-tracking: -0.025em;
-  --site-title-size: clamp(2.5rem, 1.6rem + 3.8vw, 5.5rem);
-  --list-title-size: clamp(1.25rem, 1.05rem + 1.05vw, 2rem);
-  --reading-size: 1.0625rem;
+  --display-tracking: -0.035em;
+  --heading-tracking: -0.02em;
+  --site-title-size: clamp(2.375rem, 1.65rem + 2.95vw, 4.25rem);
+  --list-title-size: clamp(1.3125rem, 1.125rem + 0.75vw, 1.75rem);
+  --directory-entry-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --article-title-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --article-lead-size: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+  --reading-size: 1.125rem;
+  --reading-leading: 1.62;
   --utility-size: 0.875rem;
   --icon-size: 0.95em;
-  --reading-measure: 68ch;
+  --reading-measure: 62ch;
+  --article-width: 54rem;
+  --inline-code-size: 0.9em;
   --hero-logo-size: clamp(4rem, 14vw, 12rem);
   --hero-paper: var(--color-accent-50);
-  --compact-brand-width: 3.25rem;
   --site-paper: light-dark(var(--page), #111216);
   --site-ink: light-dark(var(--color-ink), var(--color-gray-50));
   --site-link: light-dark(var(--color-accent-700), var(--color-accent));
@@ -243,8 +250,12 @@
   --site-surface: light-dark(#f2f6f5, #1a2229);
   --site-hover: light-dark(var(--color-accent-50), #182e2b);
   --site-chrome: light-dark(#e5eeeb, #26332f);
-  --code-keyword: light-dark(#584683, #c7b9ee);
-  --code-string: light-dark(#096447, #8ce4c3);
+  --code-paper: light-dark(var(--page), #17232b);
+  --code-keyword: light-dark(#773b83, #dfabed);
+  --code-type: light-dark(#006466, #79d8d3);
+  --code-call: light-dark(#214f91, #99c6ff);
+  --code-value: light-dark(#924016, #ffb78b);
+  --code-string: light-dark(#176333, #a3deb0);
   --source-max-height: 30rem;
   --focus-outline-width: 3px; /* focus-visible outline width. */
   --focus-outline-offset: 2px; /* focus-visible outline offset. */
@@ -455,7 +466,7 @@
 @font-face {
   font-family: "IBM Plex Sans";
   src: url("/fonts/IBMPlexSans-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-weight: 100 700;
   font-style: normal;
   font-display: swap;
 }

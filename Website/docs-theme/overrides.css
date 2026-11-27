@@ -1,36 +1,23 @@
 /* Site-owned DocC overrides, loaded after the renderer's own stylesheets.
    Colours come from theme-settings.json through DocC's --color-* properties;
-   this sheet only sets what theme-settings cannot: the serif headings at the
-   design system's light weights, the rail-style hairlines, and the square
-   corners. Selectors are kept broad so they survive renderer upgrades. */
+   The generated stylesheet also supplies the shared typography tokens. */
 
 :root {
-  --docs-font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --docs-radius: 0;
 }
 
-/* Headings are serif and light; never bold. */
-#app h1,
-#app h2,
-#app h3,
-#app h4,
-#app .title,
-#app .topic-title,
-#app .section-title {
-  font-family: var(--docs-font-serif) !important;
-  font-weight: 390 !important;
-  letter-spacing: 0 !important;
-}
-
-#app .documentation-hero .title,
-#app h1.title {
-  font-weight: 340 !important;
+/* Keep the renderer's navigation in the interface face. */
+#app main :is(h1, h2, h3, h4, .topic-title, .section-title) {
+  font-family: var(--font-serif) !important;
+  font-weight: 500 !important;
+  letter-spacing: var(--heading-tracking) !important;
+  text-wrap: balance;
 }
 
 #app .documentation-hero .eyebrow,
 #app .eyebrow {
   font-family: var(--typography-html-font-mono) !important;
-  font-size: 11px !important;
+  font-size: var(--code-size) !important;
   letter-spacing: 0.05em !important;
   text-transform: uppercase !important;
 }
@@ -76,7 +63,10 @@
   outline-offset: 2px !important;
 }
 
-/* Body copy at the writer face's comfortable measure. */
-#app .content {
-  line-height: 1.55;
+/* Constrain prose independently of the width available for declarations. */
+#app .primary-content .content > :is(p, ul, ol) {
+  max-inline-size: var(--reading-measure);
+  font-size: var(--reading-size);
+  line-height: var(--reading-leading);
+  text-wrap: pretty;
 }

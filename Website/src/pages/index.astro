@@ -1,6 +1,7 @@
 ---
 import CodeSnippet from "../components/CodeSnippet.astro";
 import DemoTerminal from "../components/DemoTerminal.astro";
+import LinkArrow from "../components/LinkArrow.astro";
 import Mark from "../components/Mark.astro";
 import Site from "../layouts/Site.astro";
 import { frameworkVersion } from "../lib/site-releases";
@@ -26,12 +27,40 @@ struct CounterView: View {
   }
 }`;
 // Package setup and demo commands from the framework README's "Run it" section.
-const packageSetup = `.package(url: "https://github.com/SwiftTUI/swift-tui.git", .upToNextMajor(from: "${frameworkVersion}")),
-// In your executable target's dependencies:
+const packageSetup = `// Package dependencies
+.package(
+  url: "https://github.com/SwiftTUI/swift-tui.git",
+  .upToNextMajor(from: "${frameworkVersion}")
+),
+
+// Executable target dependencies
 .product(name: "SwiftTUI", package: "swift-tui"),`;
 const runCounter = `git clone https://github.com/SwiftTUI/swift-tui-counter-demo
 cd swift-tui-counter-demo
 swift run --package-path counter counter`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const nextSteps = [
+  {
+    label: "Documentation",
+    href: `${base}/guides/`,
+    description: "Go deeper with SwiftTUI. Look up an API, build a custom layout, or learn how to host your views in a browser or native app.",
+  },
+  {
+    label: "Examples",
+    href: "https://github.com/SwiftTUI/swift-tui-examples",
+    description: "Explore the advanced examples, from a Markdown reader to a CSV editor. Run one locally and borrow a pattern for your own app.",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/SwiftTUI/swift-tui",
+    description: "Star SwiftTUI on GitHub. Follow ongoing development and watch releases to hear when a new version ships.",
+  },
+  {
+    label: "Discord",
+    href: "https://discord.gg/8j35kYDFxn",
+    description: "Share what you’re building, get help from the SwiftTUI developers, or bring an idea you’d like to contribute.",
+  },
+];
 const project = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
@@ -56,25 +85,47 @@ const project = {
   <section class="run-it" id="run-it" aria-labelledby="get-started">
     <div class="setup-intro">
       <h2 class="section-heading" id="get-started">Get Started</h2>
-      <p>
-        SwiftTUI runs from the command line with Swift 6.4 or later on macOS 15+, Linux,
-        and Windows 10 version 1809 or later.
-        Install Swift with <a href="https://www.swift.org/swiftly/">swiftly</a>, a current version of Xcode,
-        or the <a href="https://www.swift.org/install/windows/">Swift installer for Windows</a>.
-      </p>
+      <p>SwiftTUI runs from the command line with <strong>Swift 6.4 or later</strong>.</p>
+      <dl class="setup-requirements">
+        <div>
+          <dt>Supported platforms</dt>
+          <dd>macOS 15 or later</dd>
+          <dd>Linux</dd>
+          <dd>Windows 10 version 1809 or later</dd>
+        </div>
+        <div>
+          <dt>Install Swift</dt>
+          <dd>
+            Use <a href="https://www.swift.org/swiftly/">swiftly</a>, a current version of Xcode,
+            or the <a href="https://www.swift.org/install/windows/">Swift installer for Windows</a>.
+          </dd>
+        </div>
+      </dl>
     </div>
     <div class="setup-commands">
-      <p>
-        To use SwiftTUI in your app, add the package to <code>Package.swift</code> and the <code>SwiftTUI</code> product
-        to your executable target. Then run <code>swift run</code>.
-      </p>
-      <CodeSnippet id="run-it-package" label="Package.swift" code={packageSetup} />
-      <p>
-        To try the counter directly,
-        clone the <a href="https://github.com/SwiftTUI/swift-tui-counter-demo">demo repository</a> and run its terminal target.
-      </p>
-      <CodeSnippet id="run-it-counter" label="Terminal" lang="bash" code={runCounter} />
+      <section>
+        <h3>Add SwiftTUI to your app</h3>
+        <p>In <code>Package.swift</code>, add the package dependency and include the <code>SwiftTUI</code> product in your executable target.</p>
+        <CodeSnippet id="run-it-package" label="Package.swift" code={packageSetup} />
+        <p>Build and run your app with <code>swift run</code>.</p>
+      </section>
+      <section>
+        <h3>Run the counter locally</h3>
+        <p>Clone the <a href="https://github.com/SwiftTUI/swift-tui-counter-demo">demo repository</a> and run its terminal target.</p>
+        <CodeSnippet id="run-it-counter" label="Terminal" lang="bash" code={runCounter} />
+      </section>
     </div>
+  </section>
+  <section class="next-steps" aria-labelledby="next-steps">
+    <h2 class="section-heading" id="next-steps">Next Steps</h2>
+    <ul>
+      {nextSteps.map(({ label, href, description }) => (
+        <li>
+          <a href={href}>{label}<LinkArrow external={href.startsWith("https://")} /></a>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 </Site>
 
@@ -127,34 +178,85 @@ const project = {
     color: var(--color-ink);
   }
   .masthead :global(.hero-logo) { width: var(--hero-logo-size); height: auto; }
-  .masthead h1 { font-size: var(--home-hero-size); line-height: 1.04; }
+  .masthead h1 {
+    font-size: var(--home-hero-size);
+    font-weight: 590;
+    line-height: 1.04;
+  }
   .masthead h1 span {
     display: block;
+    margin-block-start: var(--space-2);
     color: var(--color-accent-700);
     font-family: var(--font-serif);
-    font-weight: 300;
+    font-size: var(--hero-support-size);
+    font-weight: 400;
     font-style: italic;
+    letter-spacing: var(--heading-tracking);
+    line-height: 1.12;
   }
   @media (max-width: 42rem) {
     .masthead { grid-template-columns: 1fr; gap: var(--space-4); }
-    .masthead h1 { font-size: var(--mobile-hero-size); }
   }
 
   .run-it {
     display: grid;
     gap: var(--section-gap);
-    margin-block-start: var(--section-gap);
-    padding-block-start: var(--section-gap);
-    border-top: var(--space-0-5) solid var(--site-ink);
+    margin: var(--section-gap) calc(-1 * var(--site-gutter)) 0;
+    padding: var(--section-gap) var(--site-gutter);
+    background: var(--site-surface);
     font-size: var(--reading-size);
+    line-height: var(--reading-leading);
   }
   .run-it p { max-inline-size: var(--reading-measure); margin: 0; }
-  .setup-intro p { color: var(--site-muted); }
-  .setup-commands { min-width: 0; }
-  .setup-commands p { margin-block-end: var(--space-3); }
-  .setup-commands p:not(:first-child) { margin-block-start: var(--space-8); }
-  .run-it p code { font-family: var(--font-mono); font-size: var(--body-copy-size); }
+  .setup-requirements {
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-6) 0 0;
+  }
+  .setup-requirements dt { font-weight: 600; margin-block-end: var(--space-1); }
+  .setup-requirements dd { margin: 0; color: var(--site-muted); }
+  .setup-commands { display: grid; gap: var(--space-12); min-width: 0; }
+  .setup-commands section { display: grid; gap: var(--space-3); min-width: 0; }
+  .setup-commands h3 {
+    margin: 0;
+    font-size: var(--feature-title-size);
+    font-weight: 600;
+    letter-spacing: var(--heading-tracking);
+    line-height: 1.2;
+  }
+  .run-it p code { font-family: var(--font-mono); font-size: var(--inline-code-size); }
 
+  .next-steps {
+    display: grid;
+    gap: var(--space-6) var(--section-gap);
+    padding-block-start: var(--section-gap);
+  }
+  .next-steps h2, .next-steps ul { margin: 0; }
+  .next-steps ul {
+    display: grid;
+    gap: var(--space-8) var(--space-12);
+    padding: 0;
+    list-style: none;
+  }
+  .next-steps a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--directory-entry-size);
+    font-weight: 550;
+  }
+  .next-steps p {
+    margin: var(--space-1) 0 0;
+    color: var(--site-muted);
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+  }
+  @media (min-width: 40rem) {
+    .next-steps ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 68rem) {
+    .next-steps { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  }
   .counter-example {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

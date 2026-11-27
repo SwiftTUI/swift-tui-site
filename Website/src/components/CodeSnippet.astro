@@ -1,5 +1,6 @@
 ---
 import { Code } from "astro:components";
+import type { ComponentProps } from "astro/types";
 
 interface Props {
   id: string;
@@ -10,6 +11,33 @@ interface Props {
 }
 
 const { id, label, sourceHref, code, lang = "swift" } = Astro.props;
+const theme = {
+  name: "swift-tui",
+  type: "light" as const,
+  colors: {
+    "editor.foreground": "var(--site-ink)",
+    "editor.background": "var(--code-paper)",
+  },
+  tokenColors: [
+    { scope: ["keyword", "storage"], settings: { foreground: "var(--code-keyword)" } },
+    { scope: ["entity.name.type", "meta.type-name", "storage.modifier.attribute"], settings: { foreground: "var(--code-type)" } },
+    { scope: "support.function", settings: { foreground: "var(--code-call)" } },
+    { scope: ["constant", "support.constant", "variable.other.swift"], settings: { foreground: "var(--code-value)" } },
+    { scope: "string", settings: { foreground: "var(--code-string)" } },
+    { scope: ["keyword.operator.custom", "meta.embedded.line.swift", "string.unquoted.argument.shell"], settings: { foreground: "var(--site-ink)" } },
+    { scope: "comment", settings: { foreground: "var(--site-muted)", fontStyle: "italic" } },
+    { scope: ["entity.name.command.shell", "support.function.builtin.shell"], settings: { foreground: "var(--code-call)", fontStyle: "bold" } },
+    { scope: "constant.other.option", settings: { foreground: "var(--code-value)" } },
+  ],
+};
+const lines = code.split("\n");
+const transformers: ComponentProps<typeof Code>["transformers"] = [{
+  line(node, number) {
+    const line = lines[number - 1];
+    const indentation = line.length - line.trimStart().length;
+    node.properties.style = `--source-indent: ${indentation}ch`;
+  },
+}];
 ---
 
 <figure class="code-snippet">
@@ -23,7 +51,7 @@ const { id, label, sourceHref, code, lang = "swift" } = Astro.props;
       Copy
     </button>
   </figcaption>
-  <Code id={id} code={code} lang={lang} theme="css-variables"
+  <Code id={id} code={code} lang={lang} theme={theme} transformers={transformers} wrap
     role="region" aria-labelledby={`${id}-label`} tabindex="0" />
 </figure>
 
@@ -62,19 +90,14 @@ const { id, label, sourceHref, code, lang = "swift" } = Astro.props;
   .code-snippet {
     min-width: 0;
     margin: 0;
-    --astro-code-foreground: var(--site-ink);
-    --astro-code-background: var(--site-surface);
-    --astro-code-token-comment: var(--site-muted);
-    --astro-code-token-constant: var(--site-link);
-    --astro-code-token-string: var(--code-string);
-    --astro-code-token-keyword: var(--code-keyword);
-    --astro-code-token-parameter: var(--site-ink);
-    --astro-code-token-function: var(--site-link);
-    --astro-code-token-string-expression: var(--code-string);
-    --astro-code-token-punctuation: var(--site-ink);
   }
 
-  figcaption > span:first-child { font-family: var(--font-mono); font-size: var(--code-size); }
+  figcaption > span:first-child {
+    font-family: var(--font-mono);
+    font-size: var(--utility-size);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
   [role="status"] { margin-inline-start: auto; }
 
   .copy-action {
@@ -96,9 +119,22 @@ const { id, label, sourceHref, code, lang = "swift" } = Astro.props;
     border: var(--border-width) solid var(--site-rule);
     border-block-start: 0;
     font-family: var(--font-mono);
-    font-size: var(--code-size);
-    line-height: 1.55;
+    font-size: var(--source-size);
+    font-variant-ligatures: none;
+    line-height: 1.5;
   }
-  .code-snippet :global(code) { font: inherit; }
+  .code-snippet :global(code) { font: inherit; white-space: pre; }
+  .code-snippet :global(.line) {
+    /* Keep a wrapped argument inside its source line's indentation level. */
+    --indent: min(30%, calc(var(--source-indent) + var(--code-continuation)));
+    display: inline-block;
+    inline-size: 100%;
+    vertical-align: top;
+    min-block-size: 1lh;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-inline-start: var(--indent);
+    text-indent: calc(-1 * var(--indent));
+  }
 
 </style>
