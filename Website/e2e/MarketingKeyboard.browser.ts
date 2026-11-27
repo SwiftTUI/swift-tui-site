@@ -29,10 +29,11 @@ test.describe("navigation", () => {
     test.use({ javaScriptEnabled: false });
     test("primary and community links stay available", async ({ page }) => {
       await page.goto("/");
+      const nav = page.getByRole("navigation", { name: "Primary" });
       await expect(
-        page.getByRole("link", { name: "GitHub", exact: true }),
+        nav.getByRole("link", { name: "GitHub", exact: true }),
       ).toBeVisible();
-      await expect(page.getByRole("link", { name: "Discord" })).toBeVisible();
+      await expect(nav.getByRole("link", { name: "Discord" })).toBeVisible();
       await page.getByRole("link", { name: "Updates" }).click();
       await expect(page.getByRole("link", { name: "Updates" })).toHaveAttribute(
         "aria-current",

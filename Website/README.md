@@ -69,11 +69,11 @@ releases keep the per-repository curated refs.
 
 | Page | Content |
 | --- | --- |
-| `/` | The original SwiftTUI logo, “SwiftUI semantics, drawn in terminal cells.”, and the interactive counter. The copyable `CounterView` omits the ripple animation and links to the demo source. Its standalone and embed URLs also work. |
+| `/` | The original logo and tagline, the interactive counter with its copyable Swift view, and the “Get Started” instructions for adding SwiftTUI to an app or running the counter locally. |
 | `/guides/` | A links-only index into the core SwiftTUI, Charts, and Terminal View DocC archives under `/docs/`. |
 | `/updates/` | The update archive, individual posts, and RSS feed. |
 
-GitHub and Discord are linked from the shared footer. In development, the
+GitHub and Discord are linked from the shared top bar. In development, the
 server serves any composed archives in `dist/docs/`. A checkout without the
 archives links through to the published DocC site.
 

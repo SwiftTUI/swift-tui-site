@@ -4,20 +4,21 @@ import { Code } from "astro:components";
 interface Props {
   id: string;
   label: string;
-  sourceHref: string;
+  sourceHref?: string;
+  lang?: "swift" | "bash";
   code: string;
 }
 
-const { id, label, sourceHref, code } = Astro.props;
+const { id, label, sourceHref, code, lang = "swift" } = Astro.props;
 ---
 
 <figure class="code-snippet">
   <figcaption>
-    <a id={`${id}-label`} href={sourceHref}>{label}</a>
+    <span id={`${id}-label`}>{sourceHref ? <a href={sourceHref}>{label}</a> : label}</span>
     <span role="status"></span>
     <button type="button" command="--copy" commandfor={id} hidden>Copy</button>
   </figcaption>
-  <Code id={id} code={code} lang="swift" theme="css-variables"
+  <Code id={id} code={code} lang={lang} theme="css-variables"
     role="region" aria-labelledby={`${id}-label`} tabindex="0" />
 </figure>
 

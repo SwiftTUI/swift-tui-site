@@ -22,6 +22,13 @@ struct CounterView: View {
     .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 }`;
+// Package setup and demo commands from the framework README's "Run it" section.
+const packageSetup = `.package(url: "https://github.com/SwiftTUI/swift-tui.git", .upToNextMajor(from: "${frameworkVersion}")),
+// In your executable target's dependencies:
+.product(name: "SwiftTUI", package: "swift-tui"),`;
+const runCounter = `git clone https://github.com/SwiftTUI/swift-tui-counter-demo
+cd swift-tui-counter-demo
+swift run --package-path counter counter`;
 const project = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
@@ -40,9 +47,37 @@ const project = {
     <DemoTerminal />
     <CodeSnippet id="counter-excerpt" label="CounterView.swift on GitHub" sourceHref={counterViewSource} code={counterView} />
   </div>
+  <section class="run-it" id="run-it" aria-labelledby="get-started">
+    <h2 id="get-started">Get Started</h2>
+    <p>
+      SwiftTUI runs from the command line with Swift 6.4 or later on macOS 15+, Linux,
+      and Windows 10 version 1809 or later.
+      Install Swift with <a href="https://www.swift.org/swiftly/">swiftly</a>, a current version of Xcode,
+      or the <a href="https://www.swift.org/install/windows/">Swift installer for Windows</a>.
+    </p>
+    <p>
+      To use SwiftTUI in your app, add the package to <code>Package.swift</code> and the <code>SwiftTUI</code> product
+      to your executable target. Then run <code>swift run</code>.
+    </p>
+    <CodeSnippet id="run-it-package" label="Package.swift" code={packageSetup} />
+    <p>
+      To try the counter directly,
+      clone the <a href="https://github.com/SwiftTUI/swift-tui-counter-demo">demo repository</a> and run its terminal target.
+    </p>
+    <CodeSnippet id="run-it-counter" label="Terminal" lang="bash" code={runCounter} />
+  </section>
 </Site>
 
 <style>
+  .run-it {
+    margin-block-start: var(--space-12);
+    padding-block-start: var(--space-8);
+    border-top: var(--border-width) solid var(--site-rule);
+  }
+
+  .run-it h2 { margin-block-start: 0; }
+  .run-it p { max-inline-size: var(--blog-content-width); }
+
   .counter-example {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
