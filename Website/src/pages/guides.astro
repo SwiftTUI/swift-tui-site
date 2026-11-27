@@ -1,5 +1,6 @@
 ---
 import Site from "../layouts/Site.astro";
+import LinkArrow from "../components/LinkArrow.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const guides = [
@@ -16,13 +17,15 @@ const archives = [
 ---
 
 <Site title="Documentation · SwiftTUI" description="Guides and API references from the SwiftTUI DocC archives." path="/guides/">
-  <h1>Documentation</h1>
-  <h2>Guides</h2>
-  <ul class="link-list">
-    {guides.map(([name, path]) => <li><a href={base + path}>{name}</a></li>)}
-  </ul>
-  <h2>API reference</h2>
-  <ul class="link-list">
-    {archives.map(([name, path]) => <li><a href={base + path}>{name}</a></li>)}
-  </ul>
+  <h1 class="page-title">Documentation</h1>
+  <div class="directory">
+    {[{ title: "Guides", links: guides }, { title: "API reference", links: archives }].map(({ title, links }) => (
+      <section>
+        <h2 class="section-heading">{title}</h2>
+        <ul class="link-list">
+          {links.map(([name, path]) => <li><a class="index-link" href={base + path}>{name}<LinkArrow /></a></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
 </Site>

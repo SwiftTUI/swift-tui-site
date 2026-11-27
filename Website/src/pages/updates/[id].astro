@@ -18,8 +18,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <article class="update">
     <a href={`${base}/updates/`}>All updates</a>
     <h1>{post.data.title}</h1>
-    <p>{post.data.kind} · <time datetime={post.data.published.toISOString()}>{formatUpdateDate(post.data.published)}</time></p>
-    <p>{post.data.description}</p>
+    <p class="article-meta">{post.data.kind} · <time datetime={post.data.published.toISOString()}>{formatUpdateDate(post.data.published)}</time></p>
+    <p class="article-intro">{post.data.description}</p>
     <Content />
   </article>
 </Site>

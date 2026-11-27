@@ -1,23 +1,27 @@
 ---
 import Mark from "./Mark.astro";
+import LinkArrow from "./LinkArrow.astro";
 
 interface Props {
   path: string;
 }
 const { path } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const updatesCurrent = path === "/updates/" ? "page" : path.startsWith("/updates/") ? "location" : undefined;
 ---
 
-<header class="site-header">
+<header class:list={["site-header", { "home-toolbar": path === "/" }]}>
   <nav aria-label="Primary">
     <a class="brand" href={`${base}/`} aria-current={path === "/" ? "page" : undefined}>
-      <Mark size={32} /> SwiftTUI
+      <span class="brand-slot"><Mark size={32} /></span><span class="brand-name">SwiftTUI</span>
     </a>
     <div class="site-links">
       <a href={`${base}/guides/`} aria-current={path === "/guides/" ? "page" : undefined}>Documentation</a>
-      <a href={`${base}/updates/`} aria-current={path === "/updates/" ? "page" : undefined}>Updates</a>
-      <a href="https://github.com/SwiftTUI/swift-tui">GitHub</a>
-      <a href="https://discord.gg/8j35kYDFxn">Discord</a>
+      <a href={`${base}/updates/`} aria-current={updatesCurrent}>Updates</a>
+    </div>
+    <div class="site-links community">
+      <a href="https://github.com/SwiftTUI/swift-tui">GitHub<LinkArrow external /></a>
+      <a href="https://discord.gg/8j35kYDFxn">Discord<LinkArrow external /></a>
     </div>
   </nav>
 </header>

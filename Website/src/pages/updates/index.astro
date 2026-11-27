@@ -1,5 +1,6 @@
 ---
 import Site from "../../layouts/Site.astro";
+import LinkArrow from "../../components/LinkArrow.astro";
 import { formatUpdateDate, getPublishedUpdates, updatePath } from "../../lib/updates";
 
 const updates = await getPublishedUpdates();
@@ -7,15 +8,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <Site title="Updates · SwiftTUI" description="Release notes and project updates from SwiftTUI." path="/updates/">
-  <header class="page-heading">
+  <header class="page-heading page-title">
     <h1>Updates</h1>
-    <a href={`${base}/updates/rss.xml`}>RSS feed</a>
+    <a class="page-action" href={`${base}/updates/rss.xml`}>RSS feed</a>
   </header>
   <ul class="update-list">
     {updates.map((post) => (
       <li>
-        <time datetime={post.data.published.toISOString()}>{formatUpdateDate(post.data.published)}</time>
-        <a href={updatePath(post.id)}>{post.data.title}</a>
+        <a class="index-link" href={updatePath(post.id)} aria-labelledby={post.id}>
+          <time datetime={post.data.published.toISOString()}>{formatUpdateDate(post.data.published)}</time>
+          <span class="headline" id={post.id}>{post.data.title}</span>
+          <LinkArrow />
+        </a>
       </li>
     ))}
   </ul>

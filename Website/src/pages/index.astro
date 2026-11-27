@@ -1,10 +1,13 @@
 ---
 import CodeSnippet from "../components/CodeSnippet.astro";
 import DemoTerminal from "../components/DemoTerminal.astro";
+import Mark from "../components/Mark.astro";
 import Site from "../layouts/Site.astro";
 import { frameworkVersion } from "../lib/site-releases";
 
-const tagline = "SwiftUI semantics, drawn in terminal cells.";
+const title = "SwiftUI semantics,";
+const subtitle = "drawn in terminal cells.";
+const tagline = `${title} ${subtitle}`;
 const counterViewSource = "https://github.com/SwiftTUI/swift-tui-counter-demo/blob/0.22.1/counter/Sources/CounterCore/CounterView.swift";
 const counterView = String.raw`import SwiftTUI
 
@@ -42,48 +45,121 @@ const project = {
 
 <Site title="SwiftTUI" description={tagline} path="/">
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(project)} />
-  <h1>{tagline}</h1>
+  <header class="masthead">
+    <Mark size={192} class="hero-logo" />
+    <h1>{title} <span>{subtitle}</span></h1>
+  </header>
   <div class="counter-example" id="demo">
     <DemoTerminal />
     <CodeSnippet id="counter-excerpt" label="CounterView.swift on GitHub" sourceHref={counterViewSource} code={counterView} />
   </div>
   <section class="run-it" id="run-it" aria-labelledby="get-started">
-    <h2 id="get-started">Get Started</h2>
-    <p>
-      SwiftTUI runs from the command line with Swift 6.4 or later on macOS 15+, Linux,
-      and Windows 10 version 1809 or later.
-      Install Swift with <a href="https://www.swift.org/swiftly/">swiftly</a>, a current version of Xcode,
-      or the <a href="https://www.swift.org/install/windows/">Swift installer for Windows</a>.
-    </p>
-    <p>
-      To use SwiftTUI in your app, add the package to <code>Package.swift</code> and the <code>SwiftTUI</code> product
-      to your executable target. Then run <code>swift run</code>.
-    </p>
-    <CodeSnippet id="run-it-package" label="Package.swift" code={packageSetup} />
-    <p>
-      To try the counter directly,
-      clone the <a href="https://github.com/SwiftTUI/swift-tui-counter-demo">demo repository</a> and run its terminal target.
-    </p>
-    <CodeSnippet id="run-it-counter" label="Terminal" lang="bash" code={runCounter} />
+    <div class="setup-intro">
+      <h2 class="section-heading" id="get-started">Get Started</h2>
+      <p>
+        SwiftTUI runs from the command line with Swift 6.4 or later on macOS 15+, Linux,
+        and Windows 10 version 1809 or later.
+        Install Swift with <a href="https://www.swift.org/swiftly/">swiftly</a>, a current version of Xcode,
+        or the <a href="https://www.swift.org/install/windows/">Swift installer for Windows</a>.
+      </p>
+    </div>
+    <div class="setup-commands">
+      <p>
+        To use SwiftTUI in your app, add the package to <code>Package.swift</code> and the <code>SwiftTUI</code> product
+        to your executable target. Then run <code>swift run</code>.
+      </p>
+      <CodeSnippet id="run-it-package" label="Package.swift" code={packageSetup} />
+      <p>
+        To try the counter directly,
+        clone the <a href="https://github.com/SwiftTUI/swift-tui-counter-demo">demo repository</a> and run its terminal target.
+      </p>
+      <CodeSnippet id="run-it-counter" label="Terminal" lang="bash" code={runCounter} />
+    </div>
   </section>
 </Site>
 
+<script>
+  const masthead = document.querySelector<HTMLElement>(".masthead");
+  const heroLogo = masthead?.querySelector<HTMLImageElement>(".hero-logo");
+  const toolbar = document.querySelector<HTMLElement>(".home-toolbar");
+  const slot = toolbar?.querySelector<HTMLElement>(".brand-slot");
+
+  if (masthead && heroLogo && toolbar && slot) {
+    const root = document.documentElement;
+    const nativeTimeline = CSS.supports("(animation-timeline: scroll()) and (animation-range: 0% 100%)");
+    let distance = 1;
+
+    // Browsers without a scroll timeline scrub the same paused keyframes.
+    const scrub = () => {
+      const progress = Math.max(0, Math.min(1, window.scrollY / distance));
+      toolbar.style.setProperty("--dock-delay", `-${progress}s`);
+    };
+    const measure = () => {
+      const start = heroLogo.getBoundingClientRect();
+      const end = slot.getBoundingClientRect();
+      const offsetY = start.top + window.scrollY - end.top;
+      distance = Math.max(1, offsetY);
+      toolbar.style.setProperty("--dock-x", `${start.left - end.left}px`);
+      toolbar.style.setProperty("--dock-y", `${offsetY}px`);
+      toolbar.style.setProperty("--dock-scale", String(start.width / end.width));
+      toolbar.style.setProperty("--dock-distance", `${distance}px`);
+      root.style.setProperty("--toolbar-height", `${toolbar.offsetHeight}px`);
+      if (!nativeTimeline) scrub();
+      root.dataset.docking = "";
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(toolbar);
+    observer.observe(masthead);
+    if (!nativeTimeline) window.addEventListener("scroll", scrub, { passive: true });
+  }
+</script>
+
 <style>
-  .run-it {
-    margin-block-start: var(--space-12);
-    padding-block-start: var(--space-8);
-    border-top: var(--border-width) solid var(--site-rule);
+  .masthead {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--section-gap);
+    margin: calc(-1 * var(--section-gap)) calc(-1 * var(--site-gutter)) var(--section-gap);
+    padding: var(--section-gap) var(--site-gutter);
+    background: var(--hero-paper);
+    color: var(--color-ink);
+  }
+  .masthead :global(.hero-logo) { width: var(--hero-logo-size); height: auto; }
+  .masthead h1 { font-size: var(--home-hero-size); line-height: 1.04; }
+  .masthead h1 span {
+    display: block;
+    color: var(--color-accent-700);
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-style: italic;
+  }
+  @media (max-width: 42rem) {
+    .masthead { grid-template-columns: 1fr; gap: var(--space-4); }
+    .masthead h1 { font-size: var(--mobile-hero-size); }
   }
 
-  .run-it h2 { margin-block-start: 0; }
-  .run-it p { max-inline-size: var(--blog-content-width); }
+  .run-it {
+    display: grid;
+    gap: var(--section-gap);
+    margin-block-start: var(--section-gap);
+    padding-block-start: var(--section-gap);
+    border-top: var(--space-0-5) solid var(--site-ink);
+    font-size: var(--reading-size);
+  }
+  .run-it p { max-inline-size: var(--reading-measure); margin: 0; }
+  .setup-intro p { color: var(--site-muted); }
+  .setup-commands { min-width: 0; }
+  .setup-commands p { margin-block-end: var(--space-3); }
+  .setup-commands p:not(:first-child) { margin-block-start: var(--space-8); }
+  .run-it p code { font-family: var(--font-mono); font-size: var(--body-copy-size); }
 
   .counter-example {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     /* Heading, panel, and help text, then the stacked snippet's heading and panel. */
     grid-template-rows: auto 1fr auto var(--space-6) auto 1fr;
-    column-gap: var(--space-6);
   }
 
   .counter-example > :global(.demo) {
@@ -101,6 +177,7 @@ const project = {
   }
 
   @media (min-width: 52rem) {
+    .run-it { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
     .counter-example {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: auto 1fr auto;
@@ -110,5 +187,6 @@ const project = {
       grid-column: 2;
       grid-row: 1 / span 2;
     }
+    .counter-example :global(.demo .panel-heading) { border-inline-end: 0; }
   }
 </style>

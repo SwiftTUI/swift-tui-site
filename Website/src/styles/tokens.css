@@ -212,19 +212,39 @@
   --border-double-width: 3px; /* A double rule (═ ║): stroke, gap, stroke at 1:1:1, which is exactly how `border-style: double` paints 3px. */
   --header-height: 57px; /* Sticky header height. */
   --control-height: 44px; /* Minimum height for site actions and touch targets. */
-  --home-hero-size: clamp(2rem, 4vw, 3rem);
-  --section-title-size: clamp(1.6rem, 2.4vw, 2rem);
+  --home-hero-size: clamp(2.75rem, 1.5rem + 4.65vw, 6rem);
+  --mobile-hero-size: clamp(2rem, 1rem + 6.5vw, 3rem);
+  --section-title-size: clamp(2rem, 1.45rem + 2.5vw, 3.75rem);
   --feature-title-size: 1.5rem;
   --card-title-size: 1.125rem;
   --body-copy-size: 0.9375rem;
   --code-size: 0.8125rem;
   --meta-size: 0.75rem;
   --demo-canvas-height: 240px;
-  --site-gutter: clamp(var(--space-4), 3vw, var(--space-12));
+  --site-gutter: clamp(var(--space-4), 4vw, var(--space-16));
+  --section-gap: clamp(var(--space-8), 4.5vw, var(--space-16));
+  --panel-padding: clamp(var(--space-3), 1.7vw, var(--space-6));
+  --display-tracking: -0.04em;
+  --heading-tracking: -0.025em;
+  --site-title-size: clamp(2.5rem, 1.6rem + 3.8vw, 5.5rem);
+  --list-title-size: clamp(1.25rem, 1.05rem + 1.05vw, 2rem);
+  --reading-size: 1.0625rem;
+  --utility-size: 0.875rem;
+  --icon-size: 0.95em;
+  --reading-measure: 68ch;
+  --hero-logo-size: clamp(4rem, 14vw, 12rem);
+  --hero-paper: var(--color-accent-50);
+  --compact-brand-width: 3.25rem;
   --site-paper: light-dark(var(--page), #111216);
-  --site-ink: light-dark(var(--color-ink), var(--color-offgray-100));
+  --site-ink: light-dark(var(--color-ink), var(--color-gray-50));
   --site-link: light-dark(var(--color-accent-700), var(--color-accent));
-  --site-rule: light-dark(var(--color-offgray-100), var(--color-offgray-900));
+  --site-rule: light-dark(#cbd3d3, #39434b);
+  --site-muted: light-dark(#485766, #abb8bf);
+  --site-surface: light-dark(#f2f6f5, #1a2229);
+  --site-hover: light-dark(var(--color-accent-50), #182e2b);
+  --site-chrome: light-dark(#e5eeeb, #26332f);
+  --code-keyword: light-dark(#584683, #c7b9ee);
+  --code-string: light-dark(#096447, #8ce4c3);
   --source-max-height: 30rem;
   --focus-outline-width: 3px; /* focus-visible outline width. */
   --focus-outline-offset: 2px; /* focus-visible outline offset. */

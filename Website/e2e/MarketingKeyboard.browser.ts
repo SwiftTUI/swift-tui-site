@@ -47,6 +47,48 @@ test.describe("navigation", () => {
   });
 });
 
+test("the hero logo shrinks into the toolbar and returns on reverse scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const hero = page.locator(".hero-logo");
+  const mark = page.locator(".home-toolbar .mark");
+  const slot = page.locator(".brand-slot");
+  await expect(hero).toBeHidden();
+  const origin = await hero.evaluate((el) => {
+    const { y, width } = el.getBoundingClientRect();
+    return { y, width };
+  });
+  const target = await slot.boundingBox();
+  if (!target) throw new Error("The toolbar logo slot is missing");
+  const travel = origin.y - target.y;
+
+  await expect
+    .poll(async () => (await mark.boundingBox())?.width)
+    .toBeCloseTo(origin.width, 0);
+  await page.evaluate((y) => scrollTo(0, y), travel / 2);
+  await expect
+    .poll(async () => {
+      const box = await mark.boundingBox();
+      return (
+        box !== null && box.width > target.width && box.width < origin.width
+      );
+    })
+    .toBe(true);
+  await page.evaluate((y) => scrollTo(0, y), travel + 1);
+  await expect.poll(() => mark.boundingBox()).toEqual(target);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect
+    .poll(async () => (await mark.boundingBox())?.y)
+    .toBeCloseTo(origin.y, 0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(hero).toBeVisible();
+  await expect.poll(() => mark.boundingBox()).toEqual(target);
+});
+
 // Exercise the marketing shell's real iframe/message boundary without needing
 // a WASI build. Runtime and Swift behavior are covered by their native gates.
 async function demoPage(page: Page, automatic = false) {
