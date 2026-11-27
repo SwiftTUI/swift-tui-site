@@ -242,20 +242,21 @@
   --inline-code-size: 0.9em;
   --hero-logo-size: clamp(4rem, 14vw, 12rem);
   --hero-paper: var(--color-accent-50);
-  --site-paper: light-dark(var(--page), #111216);
-  --site-ink: light-dark(var(--color-ink), var(--color-gray-50));
-  --site-link: light-dark(var(--color-accent-700), var(--color-accent));
-  --site-rule: light-dark(#cbd3d3, #39434b);
-  --site-muted: light-dark(#485766, #abb8bf);
-  --site-surface: light-dark(#f2f6f5, #1a2229);
-  --site-hover: light-dark(var(--color-accent-50), #182e2b);
-  --site-chrome: light-dark(#e5eeeb, #26332f);
-  --code-paper: light-dark(var(--page), #17232b);
-  --code-keyword: light-dark(#773b83, #dfabed);
-  --code-type: light-dark(#006466, #79d8d3);
-  --code-call: light-dark(#214f91, #99c6ff);
-  --code-value: light-dark(#924016, #ffb78b);
-  --code-string: light-dark(#176333, #a3deb0);
+  --hero-accent: var(--color-accent-700);
+  --site-paper: var(--page);
+  --site-ink: var(--color-ink);
+  --site-link: var(--color-accent-700);
+  --site-rule: #cbd3d3;
+  --site-muted: #485766;
+  --site-surface: #f2f6f5;
+  --site-hover: var(--color-accent-50);
+  --site-chrome: #e5eeeb;
+  --code-paper: var(--site-paper);
+  --code-keyword: #773b83;
+  --code-type: #006466;
+  --code-call: #214f91;
+  --code-value: #924016;
+  --code-string: #176333;
   --source-max-height: 30rem;
   --focus-outline-width: 3px; /* focus-visible outline width. */
   --focus-outline-offset: 2px; /* focus-visible outline offset. */
@@ -277,6 +278,26 @@
   --text-quote: 400 16px/1.5 var(--font-writer); /* Testimonial blockquotes with hanging punctuation. */
   --text-code: 400 14px/20px var(--font-mono); /* Inline code and code blocks; Shiki light-plus / one-dark-pro themes. */
   --text-subheader: 400 11px/1.5 var(--font-mono); /* Uppercase eyebrow above a section heading (.subheader). */
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hero-paper: #142824;
+    --hero-accent: var(--color-accent-300);
+    --site-paper: #111216;
+    --site-ink: var(--color-gray-50);
+    --site-link: var(--color-accent);
+    --site-rule: #39434b;
+    --site-muted: #abb8bf;
+    --site-surface: #1a2229;
+    --site-hover: #182e2b;
+    --site-chrome: #26332f;
+    --code-paper: #17232b;
+    --code-keyword: #dfabed;
+    --code-type: #79d8d3;
+    --code-call: #99c6ff;
+    --code-value: #ffb78b;
+    --code-string: #a3deb0;
+  }
 }
 .h0 {
   font-family: var(--font-serif);

@@ -47,6 +47,36 @@ test.describe("navigation", () => {
   });
 });
 
+test("the toolbar and masthead follow system theme changes on the open page", async ({
+  page,
+}) => {
+  const toolbar = page.getByRole("banner");
+  const hero = page.locator(".masthead");
+  const heading = hero.getByRole("heading", { level: 1 });
+  const accent = heading.locator("span");
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+
+  const lightHero = await hero.evaluate(
+    (el) => getComputedStyle(el).backgroundColor,
+  );
+  const lightAccent = await accent.evaluate((el) => getComputedStyle(el).color);
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme });
+    const pageColors = await page.locator("body").evaluate((el) => ({
+      ground: getComputedStyle(el).backgroundColor,
+      ink: getComputedStyle(el).color,
+    }));
+    await expect(toolbar).toHaveCSS("background-color", pageColors.ground);
+    await expect(
+      toolbar.getByRole("link", { name: "Documentation" }),
+    ).toHaveCSS("color", pageColors.ink);
+    await expect(heading).toHaveCSS("color", pageColors.ink);
+  }
+  await expect(hero).not.toHaveCSS("background-color", lightHero);
+  await expect(accent).not.toHaveCSS("color", lightAccent);
+});
+
 test("the hero logo shrinks into the toolbar and returns on reverse scroll", async ({
   page,
 }) => {
