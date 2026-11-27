@@ -239,6 +239,7 @@
   --icon-size: 0.95em;
   --reading-measure: 62ch;
   --article-width: 54rem;
+  --archive-width: 21rem;
   --inline-code-size: 0.9em;
   --hero-logo-size: clamp(4rem, 14vw, 12rem);
   --hero-paper: var(--color-accent-50);

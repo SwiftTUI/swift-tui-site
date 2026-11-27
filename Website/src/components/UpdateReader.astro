@@ -1,0 +1,175 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import UpdateArchive from "./UpdateArchive.astro";
+import LinkArrow from "./LinkArrow.astro";
+import { formatUpdateDate, updatePath } from "../lib/updates";
+
+interface Props {
+  updates: CollectionEntry<"updates">[];
+  index: number;
+}
+const { updates, index } = Astro.props;
+const post = updates[index];
+const { Content } = await render(post);
+const { title, description, kind, published } = post.data;
+const releaseTitle = kind === "Release" && title.match(/^(SwiftTUI \d+(?:\.\d+)+) (.+)$/);
+const previous = updates[index + 1];
+const next = updates[index - 1];
+---
+
+<div class="reader">
+  <nav class="archive" aria-label="Update archive">
+    <div class="archive-wide">
+      <h2>Update archive</h2>
+      <UpdateArchive {updates} currentId={post.id} />
+    </div>
+    <details class="archive-compact">
+      <summary>Update archive</summary>
+      <UpdateArchive {updates} currentId={post.id} />
+    </details>
+  </nav>
+  <article id="update" tabindex="-1">
+    <header class="update-masthead">
+      <h1>{releaseTitle ? <>{releaseTitle[1]} <em>{releaseTitle[2]}</em></> : title}</h1>
+      <p class="metadata">
+        {kind}<span aria-hidden="true">·</span><time datetime={published.toISOString()}>{formatUpdateDate(published)}</time>
+      </p>
+    </header>
+    <div class="reading-column">
+      <p class="intro">{description}</p>
+      <div class="prose"><Content /></div>
+      {(previous || next) && (
+        <nav class="pagination" aria-label="Adjacent updates">
+          {previous && (
+            <a href={updatePath(previous.id)} rel="prev">
+              <span class="direction"><LinkArrow /> Previous update</span>
+              {previous.data.title}
+            </a>
+          )}
+          {next && (
+            <a href={updatePath(next.id)} rel="next">
+              <span class="direction">Next update <LinkArrow /></span>
+              {next.data.title}
+            </a>
+          )}
+        </nav>
+      )}
+    </div>
+  </article>
+</div>
+
+<style>
+  .reader {
+    margin: calc(-1 * var(--section-gap)) calc(-1 * var(--site-gutter)) calc(-1 * var(--space-24));
+    overflow-wrap: anywhere;
+  }
+  .archive { background: var(--site-surface); }
+  .archive-wide { display: none; }
+  .archive-compact summary {
+    cursor: pointer;
+    padding: var(--space-3) var(--site-gutter);
+    min-block-size: var(--control-height);
+    border-block-end: var(--border-width) solid var(--site-rule);
+    font-weight: 600;
+  }
+  .archive-compact summary::marker { color: var(--site-link); }
+  .update-masthead {
+    padding: var(--section-gap) var(--site-gutter) var(--space-8);
+    background: var(--hero-paper);
+  }
+  .update-masthead h1 {
+    max-inline-size: var(--article-width);
+    font-size: var(--site-title-size);
+    line-height: 1.05;
+  }
+  .update-masthead em {
+    display: block;
+    margin-block-start: var(--space-2);
+    color: var(--hero-accent);
+    font: italic 400 var(--hero-support-size) / 1.12 var(--font-serif);
+    letter-spacing: var(--heading-tracking);
+  }
+  .metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin: var(--space-6) 0 0;
+    color: var(--site-muted);
+    font: 400 var(--code-size) / 1.5 var(--font-mono);
+  }
+  .reading-column {
+    padding: var(--space-8) var(--site-gutter) var(--section-gap);
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+  }
+  .reading-column > * { max-inline-size: var(--blog-content-width); }
+  .intro {
+    margin: 0 0 var(--space-6);
+    font: 400 var(--article-lead-size) / 1.4 var(--font-serif);
+    letter-spacing: var(--heading-tracking);
+  }
+  .prose :global(:where(p, ul, ol)) { margin-block: 0 var(--space-4); }
+  .prose :global(h2) {
+    margin-block: var(--space-8) var(--space-3);
+    font-family: var(--font-serif);
+    line-height: 1.2;
+  }
+  .prose :global(code) { font-family: var(--font-mono); font-size: var(--inline-code-size); }
+  .prose :global(pre) { overflow-x: auto; }
+  .pagination {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-4);
+    border-block-start: var(--border-width) solid var(--site-rule);
+  }
+  .pagination a {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    color: var(--site-ink);
+    font-size: var(--body-copy-size);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .pagination a:is(:hover, :focus-visible) { text-decoration: underline; }
+  .direction {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--site-link);
+    font-weight: 600;
+  }
+  [rel="prev"] :global(.link-arrow) { transform: rotate(180deg); }
+  [rel="next"] { grid-column: 2; text-align: end; }
+  [rel="next"] .direction { justify-self: end; }
+  @media (max-width: 40rem) {
+    .pagination a:only-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 52rem) {
+    .reader {
+      display: grid;
+      grid-template-columns: min(28%, var(--archive-width)) minmax(0, 1fr);
+      min-block-size: calc(100svh - var(--control-height) - var(--space-4) - var(--border-width));
+    }
+    .archive { border-inline-end: var(--border-width) solid var(--site-rule); }
+    .archive-compact { display: none; }
+    .archive-wide {
+      display: block;
+      position: sticky;
+      inset-block-start: 0;
+      max-block-size: 100vh;
+      max-block-size: 100dvh;
+      overflow-y: auto;
+    }
+    .archive-wide h2 {
+      margin: 0;
+      padding: var(--space-6) var(--panel-padding);
+      border-block-end: var(--border-width) solid var(--site-rule);
+      font: 500 var(--list-title-size) / 1.2 var(--font-serif);
+      letter-spacing: var(--heading-tracking);
+    }
+  }
+</style>

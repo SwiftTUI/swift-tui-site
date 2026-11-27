@@ -21,13 +21,34 @@ test.describe("navigation", () => {
       nav.getByRole("link", { name: "Documentation" }),
     ).toHaveAttribute("aria-current", "page");
     await expect(
-      page.getByRole("link", { name: "SwiftTUI Charts" }),
+      page
+        .getByRole("navigation", { name: "API reference" })
+        .getByRole("link", { name: "SwiftTUI Charts", exact: true }),
     ).toHaveAttribute("href", "/docs/charts/documentation/swifttuicharts");
+
+    await page.getByText("Browse guide topics", { exact: true }).focus();
+    await page.keyboard.press("Enter");
+    await page
+      .getByRole("navigation", { name: "Guide topics" })
+      .getByRole("link", { name: "Charts and dashboards" })
+      .focus();
+    await page.keyboard.press("Enter");
+    await expect(
+      page.getByRole("heading", { name: "Charts and dashboards" }),
+    ).toBeFocused();
+    await expect(
+      page.getByRole("link", { name: "Building Dashboards" }),
+    ).toHaveAttribute(
+      "href",
+      "/docs/charts/documentation/swifttuicharts/building-dashboards",
+    );
   });
 
   test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false });
-    test("primary and community links stay available", async ({ page }) => {
+    test("primary links, the update archive, and paging work without scripts", async ({
+      page,
+    }) => {
       await page.goto("/");
       const nav = page.getByRole("navigation", { name: "Primary" });
       await expect(
@@ -39,10 +60,32 @@ test.describe("navigation", () => {
         "aria-current",
         "page",
       );
-      await page.locator(".update-list a").first().click();
-      await expect(
-        page.getByRole("link", { name: "All updates" }),
-      ).toBeVisible();
+      const article = page.getByRole("article");
+      const heading = article.getByRole("heading", { level: 1 });
+      const latestTitle = await heading.innerText();
+      const latestBody = await article.locator(".prose").innerText();
+      expect(latestBody.length).toBeGreaterThan(0);
+      await expect(article.locator('[rel="next"]')).toHaveCount(0);
+
+      const archive = page.getByRole("navigation", { name: "Update archive" });
+      await archive.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      const entries = archive.getByRole("listitem").getByRole("link");
+      await expect(entries.first()).toHaveAttribute("aria-current", "page");
+      const olderURL = await entries
+        .nth(1)
+        .evaluate((a: HTMLAnchorElement) => a.href);
+      await entries.nth(1).click();
+      await expect(page).toHaveURL(olderURL);
+      await expect(heading).not.toHaveText(latestTitle);
+
+      await article.getByRole("link", { name: /^Next update/ }).click();
+      await expect(heading).toHaveText(latestTitle);
+      await expect(article.locator(".prose")).toHaveText(latestBody, {
+        useInnerText: true,
+      });
+      await article.getByRole("link", { name: /^Previous update/ }).click();
+      await expect(page).toHaveURL(olderURL);
     });
   });
 });

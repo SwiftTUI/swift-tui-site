@@ -8,10 +8,11 @@ interface Props {
   title: string;
   description: string;
   path: string;
+  skipTo?: string;
   ogType?: "website" | "article";
 }
 
-const { path, ...metadata } = Astro.props;
+const { path, skipTo = "#main", ...metadata } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,7 +22,7 @@ const { path, ...metadata } = Astro.props;
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href={skipTo}>Skip to content</a>
     <SiteHeader path={path} />
     <main id="main" tabindex="-1">
       <slot />

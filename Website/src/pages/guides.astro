@@ -1,31 +1,145 @@
 ---
-import Site from "../layouts/Site.astro";
+import GuideTopicIndex from "../components/GuideTopicIndex.astro";
 import LinkArrow from "../components/LinkArrow.astro";
+import Site from "../layouts/Site.astro";
+import { apiArchives, guideTopics } from "../lib/guides";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const guides = [
-  ["Authoring Views", "/docs/documentation/swifttuiviews/authoring-views"],
-  ["State, Environment, and Focus", "/docs/documentation/swifttuiviews/state-environment-and-focus"],
-  ["Running Apps", "/docs/documentation/swifttuiruntime/running-apps"],
-  ["Coming from SwiftUI", "/docs/documentation/swifttuiviews/coming-from-swiftui"],
-];
-const archives = [
-  ["SwiftTUI", "/docs/documentation/"],
-  ["SwiftTUI Charts", "/docs/charts/documentation/swifttuicharts"],
-  ["SwiftTUI Terminal View", "/docs/terminal-view/documentation/"],
-];
+const guideCount = guideTopics.reduce((total, topic) => total + topic.guides.length, 0);
 ---
 
-<Site title="Documentation · SwiftTUI" description="Guides and API references from the SwiftTUI DocC archives." path="/guides/">
-  <h1 class="page-title">Documentation</h1>
-  <div class="directory">
-    {[{ title: "Guides", links: guides }, { title: "API reference", links: archives }].map(({ title, links }) => (
-      <section>
-        <h2 class="section-heading">{title}</h2>
-        <ul class="link-list">
-          {links.map(([name, path]) => <li><a class="index-link" href={base + path}>{name}<LinkArrow /></a></li>)}
-        </ul>
-      </section>
-    ))}
+<Site title="Documentation · SwiftTUI" description="Browse SwiftTUI developer guides by topic and open the framework, Charts, or Terminal View API reference." path="/guides/">
+  <header class="docs-masthead">
+    <div>
+      <h1>Documentation</h1>
+      <p>{guideCount} guides by topic.</p>
+    </div>
+    <nav class="api-reference" aria-labelledby="api-reference">
+      <h2 id="api-reference">API reference</h2>
+      <ul>
+        {apiArchives.map(([name, path]) => (
+          <li><a href={base + path}>{name}<LinkArrow /></a></li>
+        ))}
+      </ul>
+    </nav>
+  </header>
+
+  <div class="guide-directory">
+    <div class="topic-index">
+      <div class="wide-index">
+        <h2>Guide topics</h2>
+        <GuideTopicIndex />
+      </div>
+      <details class="compact-index">
+        <summary>Browse guide topics</summary>
+        <GuideTopicIndex />
+      </details>
+    </div>
+    <div class="topics">
+      {guideTopics.map(({ id, title, description, guides }) => (
+        <section class="topic" aria-labelledby={id}>
+          <h2 class="section-heading" id={id} tabindex="-1">{title}</h2>
+          <p>{description}</p>
+          <ul>
+            {guides.map(([label, href]) => (
+              <li>
+                <a href={base + href}>{label}<LinkArrow /></a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   </div>
 </Site>
+
+<style>
+  .docs-masthead {
+    display: grid;
+    gap: var(--space-6) var(--section-gap);
+    align-items: center;
+    margin: calc(-1 * var(--section-gap)) calc(-1 * var(--site-gutter)) 0;
+    padding: var(--section-gap) var(--site-gutter);
+    background: var(--hero-paper);
+  }
+  .docs-masthead h1 { font-size: var(--home-hero-size); line-height: 1.04; }
+  .docs-masthead p {
+    margin: var(--space-2) 0 0;
+    color: var(--hero-accent);
+    font: italic 400 var(--section-title-size) / 1.12 var(--font-serif);
+    letter-spacing: var(--heading-tracking);
+  }
+  .api-reference h2, .wide-index h2 {
+    margin: 0 0 var(--space-2);
+    font: 500 var(--feature-title-size) / 1.2 var(--font-serif);
+    letter-spacing: var(--heading-tracking);
+  }
+  .api-reference ul, .topic ul { margin: 0; padding: 0; list-style: none; }
+  .api-reference li, .topic li { border-block-start: var(--border-width) solid var(--site-rule); }
+  .api-reference a, .topic a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-block-size: var(--control-height);
+    padding-block: var(--space-2);
+    color: var(--site-ink);
+    text-decoration: none;
+  }
+  .api-reference a { font-size: var(--body-copy-size); }
+  .api-reference :global(.link-arrow), .topic :global(.link-arrow) { color: var(--site-link); }
+  .api-reference a:is(:hover, :focus-visible), .topic a:is(:hover, :focus-visible) {
+    color: var(--site-link);
+    text-decoration: underline;
+  }
+  .guide-directory { display: grid; gap: var(--space-6) var(--section-gap); }
+  .wide-index { display: none; }
+  .compact-index {
+    padding-inline: var(--site-gutter);
+    margin-inline: calc(-1 * var(--site-gutter));
+    background: var(--site-surface);
+    border-block-end: var(--border-width) solid var(--site-rule);
+  }
+  .compact-index summary {
+    cursor: pointer;
+    min-block-size: var(--control-height);
+    padding-block: var(--space-3);
+    font-weight: 600;
+  }
+  .compact-index summary::marker { color: var(--site-link); }
+  .topics { display: grid; gap: var(--section-gap); min-inline-size: 0; }
+  .topic h2 { margin: 0; scroll-margin-block-start: var(--space-6); }
+  .topic p {
+    margin: var(--space-2) 0 var(--space-4);
+    color: var(--site-muted);
+    font-size: var(--card-title-size);
+    line-height: var(--reading-leading);
+  }
+  .topic ul { display: grid; column-gap: var(--space-8); }
+  .topic a { height: 100%; font-size: var(--card-title-size); line-height: 1.4; }
+  @media (min-width: 42rem) {
+    .docs-masthead { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .api-reference {
+      padding-inline-start: var(--panel-padding);
+      border-inline-start: var(--border-width) solid var(--site-rule);
+    }
+    .topic ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 58rem) {
+    .guide-directory {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      padding-block-start: var(--section-gap);
+    }
+    .topic-index {
+      align-self: start;
+      position: sticky;
+      inset-block-start: var(--space-4);
+      max-block-size: calc(100dvh - var(--space-8));
+      overflow-y: auto;
+      border-inline-end: var(--border-width) solid var(--site-rule);
+      padding: var(--space-1) var(--panel-padding) var(--space-1) var(--space-1);
+    }
+    .wide-index { display: block; }
+    .compact-index { display: none; }
+  }
+</style>

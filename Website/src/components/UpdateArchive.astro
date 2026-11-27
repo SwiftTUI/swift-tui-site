@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from "astro:content";
+import LinkArrow from "./LinkArrow.astro";
+import { formatUpdateDate, updatePath } from "../lib/updates";
+
+interface Props {
+  updates: CollectionEntry<"updates">[];
+  currentId: string;
+}
+const { updates, currentId } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<ul class="archive-list">
+  {updates.map(({ id, data }) => (
+    <li>
+      <a href={updatePath(id)} aria-current={id === currentId ? "page" : undefined}>
+        <time datetime={data.published.toISOString()}>{formatUpdateDate(data.published)}</time>
+        <span>{data.title}</span>
+        {id === currentId && <LinkArrow />}
+      </a>
+    </li>
+  ))}
+</ul>
+<a class="feed-link" href={`${base}/updates/rss.xml`}>
+  <svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <path d="M2.5 2.5a11 11 0 0 1 11 11m-11-7a7 7 0 0 1 7 7" />
+    <circle cx="3.5" cy="12.5" r="1" fill="currentColor" />
+  </svg>
+  RSS feed
+</a>
+
+<style>
+  .archive-list { list-style: none; padding: 0; margin: 0; }
+  .archive-list li { border-block-end: var(--border-width) solid var(--site-rule); }
+  .archive-list a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-4) var(--panel-padding);
+    color: var(--site-ink);
+    font-size: var(--body-copy-size);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .archive-list time {
+    grid-column: 1 / -1;
+    color: var(--site-muted);
+    font: 400 var(--meta-size) / 1.4 var(--font-mono);
+  }
+  .archive-list a[aria-current] {
+    background: var(--site-chrome);
+    color: var(--site-link);
+    font-weight: 600;
+  }
+  .archive-list a:is(:hover, :focus-visible) span { text-decoration: underline; }
+  .archive-list a:focus-visible { outline-offset: calc(-1 * var(--focus-outline-width)); }
+  .archive-list :global(.link-arrow) { align-self: center; }
+  .feed-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-block-size: var(--control-height);
+    margin: var(--space-2) var(--panel-padding);
+    font-size: var(--utility-size);
+  }
+</style>
