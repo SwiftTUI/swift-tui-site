@@ -16,7 +16,7 @@ const tail = `
       }
       :root {
         --font-writer: "iA Writer Quattro S", monospace;
-        --font-mono: "Geist Mono", monospace;
+        --font-mono: "Ioskeley Mono", monospace;
       }
 `;
 

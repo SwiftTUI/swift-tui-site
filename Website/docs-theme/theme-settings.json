@@ -2,7 +2,7 @@
   "theme": {
     "typography": {
       "html-font": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
-      "html-font-mono": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      "html-font-mono": "\"Ioskeley Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
     },
     "color": {
       "fill": {

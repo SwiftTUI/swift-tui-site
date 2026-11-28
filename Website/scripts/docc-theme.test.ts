@@ -26,7 +26,7 @@ describe("docc-theme", () => {
       }
       :root {
         --font-writer: "iA Writer Quattro S", monospace;
-        --font-mono: "Geist Mono", monospace;
+        --font-mono: "Ioskeley Mono", monospace;
       }
     `);
     expect(resolveToken("--link", tokens.light, tokens.shared)).toBe("#000000");

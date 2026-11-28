@@ -202,13 +202,13 @@
   --container-max-w: 1080px; /* Content column max width; min-widths step 680/920/1120 by breakpoint. */
   --blog-content-width: 740px; /* Blog post measure. */
   --markdown-layout-width: 45rem; /* Docs/markdown measure (720px). */
-  --cell-w: 8px; /* One terminal cell wide: Geist Mono's 0.6em advance at 13.33px. Two spacing units; every glyph-like detail is measured in cells. */
-  --cell-h: 16px; /* One terminal cell tall: a 1.2em line at 13.33px, which Geist Mono's box-drawing glyphs overshoot so stacked │ still join. Four spacing units. */
+  --cell-w: 8px; /* One terminal cell wide: Ioskeley Mono's 0.6em advance at 13.33px. Two spacing units; every glyph-like detail is measured in cells. */
+  --cell-h: 16px; /* One terminal cell tall: a 1.2em line at 13.33px, which Ioskeley Mono's 1.25em box-drawing glyphs overshoot so stacked │ still join. Four spacing units. */
   --node-w: calc(var(--cell-w) + var(--border-width)); /* Width of the ┼ junction at rail intersections: one cell plus the stroke, so the stroke centres on a whole pixel. */
   --node-h: calc(var(--cell-h) + var(--border-width)); /* Height of the ┼ junction: one cell plus the stroke. */
   --node-vertical-offset: calc(var(--cell-h) / 2 + var(--border-width)); /* Drop that centres the ┼ junction on a section's bottom rail: half a cell plus the rail. */
   --node-horizontal-offset: calc(var(--cell-w) / 2 + var(--border-width)); /* Outset that centres the ┼ junction on a column rail: half a cell plus the rail. */
-  --border-width: 1px; /* Every rail, border and divider: the light box-drawing stroke (─ │), Geist Mono's 0.084em at 13.33px snapped to the pixel. */
+  --border-width: 1px; /* Every rail, border and divider: the light box-drawing stroke (─ │), Ioskeley Mono's 0.066em and 0.076em at 13.33px snapped to the pixel. */
   --border-double-width: 3px; /* A double rule (═ ║): stroke, gap, stroke at 1:1:1, which is exactly how `border-style: double` paints 3px. */
   --header-height: 57px; /* Sticky header height. */
   --control-height: 44px; /* Minimum height for site actions and touch targets. */
@@ -240,7 +240,7 @@
   --reading-measure: 62ch;
   --article-width: 54rem;
   --archive-width: 21rem;
-  --inline-code-size: 0.9em;
+  --inline-code-size: 0.94em;
   --hero-logo-size: clamp(4rem, 14vw, 12rem);
   --hero-paper: var(--color-accent-50);
   --hero-accent: var(--color-accent-700);
@@ -263,7 +263,7 @@
   --focus-outline-offset: 2px; /* focus-visible outline offset. */
   --font-writer: "iA Writer Quattro S", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --text-h0: 340 48px/1.2 var(--font-serif); /* Hero headline; italic and text-accent on the home page. clamp(2.6rem, 2rem + 2.5vw, 3rem); weight 320 in dark. */
   --text-h1: 390 32px/1.2 var(--font-serif); /* Page titles. clamp(1.7rem, 1.5rem + 1.85vw, 2rem); weight 320 in dark. */
@@ -440,10 +440,28 @@
   font-style: italic;
   font-display: swap;
 }
+/* Ioskeley Mono is the face the SwiftTUI DOM renderer draws terminal cells
+   with. These are subsets of the faces @swifttui/web ships, made by
+   Scripts/subset_mono_font.sh; they omit contextual alternates, so code keeps
+   the characters as typed. */
 @font-face {
-  font-family: "Geist Mono";
-  src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Ioskeley Mono";
+  src: url("/fonts/IoskeleyMono-Regular.subset-1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ioskeley Mono";
+  src: url("/fonts/IoskeleyMono-Italic.subset-1.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Ioskeley Mono";
+  src: url("/fonts/IoskeleyMono-Bold.subset-1.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }

@@ -102,7 +102,13 @@ and the base rules in `src/styles/site.css`. The logo lives at
 The site follows the system's light or dark appearance.
 
 The fonts in `public/fonts/` are self-hosted. Keep the upstream OFL licenses
-beside the IBM Plex, iA Writer Quattro S, and Geist Mono font files.
+beside the IBM Plex, iA Writer Quattro S, and Ioskeley Mono font files.
+
+Ioskeley Mono is the monospace face, the same one the SwiftTUI DOM renderer
+draws terminal cells with. `Scripts/subset_mono_font.sh` makes the three web
+subsets from the faces `@swifttui/web` ships. `/fonts/*` is cached as
+immutable for a year, so a regenerated face needs a new file name; the script
+explains how.
 
 The DocC archives get the same system through `docs-theme/`: `bun run
 docc-theme` generates `theme-settings.json` (Swift-DocC-Render's theme file,
