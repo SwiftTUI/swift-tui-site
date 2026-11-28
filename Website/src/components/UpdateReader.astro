@@ -12,7 +12,7 @@ const { updates, index } = Astro.props;
 const post = updates[index];
 const { Content } = await render(post);
 const { title, description, kind, published } = post.data;
-const releaseTitle = kind === "Release" && title.match(/^(SwiftTUI \d+(?:\.\d+)+) (.+)$/);
+const releaseTitle = kind === "Release" && title.match(/^(\d+(?:\.\d+)+) (.+)$/);
 const previous = updates[index + 1];
 const next = updates[index - 1];
 ---
@@ -20,7 +20,6 @@ const next = updates[index - 1];
 <div class="reader">
   <nav class="archive" aria-label="Update archive">
     <div class="archive-wide">
-      <h2>Update archive</h2>
       <UpdateArchive {updates} currentId={post.id} />
     </div>
     <details class="archive-compact">
@@ -116,7 +115,17 @@ const next = updates[index - 1];
     line-height: 1.2;
   }
   .prose :global(code) { font-family: var(--font-mono); font-size: var(--inline-code-size); }
-  .prose :global(pre) { overflow-x: auto; }
+  .prose :global(pre) {
+    overflow-x: auto;
+    margin-block: 0 var(--space-4);
+    padding: var(--panel-padding);
+    border: var(--border-width) solid var(--site-rule);
+    font-family: var(--font-mono);
+    font-size: var(--source-size);
+    font-variant-ligatures: none;
+    line-height: 1.5;
+  }
+  .prose :global(pre code) { font: inherit; }
   .pagination {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -163,13 +172,6 @@ const next = updates[index - 1];
       max-block-size: 100vh;
       max-block-size: 100dvh;
       overflow-y: auto;
-    }
-    .archive-wide h2 {
-      margin: 0;
-      padding: var(--space-6) var(--panel-padding);
-      border-block-end: var(--border-width) solid var(--site-rule);
-      font: 500 var(--list-title-size) / 1.2 var(--font-serif);
-      letter-spacing: var(--heading-tracking);
     }
   }
 </style>

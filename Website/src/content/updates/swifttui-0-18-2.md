@@ -1,11 +1,11 @@
 ---
-title: "SwiftTUI 0.18.2 fixes collection navigation, input, and rendering"
+title: "0.18.2 fixes collection navigation, input, and rendering"
 description: "A coordinated bug-fix release for collection focus, state ownership, terminal input, image rendering, and host protocols."
 published: 2026-10-17
 kind: Release
 ---
 
-SwiftTUI 0.18.2 brings the recent framework bug fixes to all nine coordinated packages.
+0.18.2 brings the recent framework bug fixes to all nine coordinated packages.
 
 Lists recover focus when measured row heights change, multiline table rows retain their geometry, and direct outline lists support native row focus. Thanks to [@echoz](https://github.com/echoz) for these collection fixes in [#57](https://github.com/SwiftTUI/swift-tui/pull/57).
 

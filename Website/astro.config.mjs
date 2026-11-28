@@ -9,6 +9,7 @@ import {
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
+import { codeTheme } from "./src/lib/codeTheme.ts";
 
 // Deployed to Cloudflare Pages at the project root. CI overrides ASTRO_SITE
 // to the canonical URL (pages.dev or a custom domain via the
@@ -34,6 +35,9 @@ export default defineConfig({
   base,
   trailingSlash: "ignore",
   integrations: [],
+  markdown: {
+    shikiConfig: { theme: codeTheme },
+  },
   vite: {
     server: {
       headers: isolationHeaders,

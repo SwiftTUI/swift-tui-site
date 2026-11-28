@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import LinkArrow from "./LinkArrow.astro";
 import { formatUpdateDate, updatePath } from "../lib/updates";
 
 interface Props {
@@ -17,7 +16,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <a href={updatePath(id)} aria-current={id === currentId ? "page" : undefined}>
         <time datetime={data.published.toISOString()}>{formatUpdateDate(data.published)}</time>
         <span>{data.title}</span>
-        {id === currentId && <LinkArrow />}
       </a>
     </li>
   ))}
@@ -35,8 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   .archive-list li { border-block-end: var(--border-width) solid var(--site-rule); }
   .archive-list a {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-1) var(--space-2);
+    gap: var(--space-1);
     padding: var(--space-4) var(--panel-padding);
     color: var(--site-ink);
     font-size: var(--body-copy-size);
@@ -44,7 +41,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     text-decoration: none;
   }
   .archive-list time {
-    grid-column: 1 / -1;
     color: var(--site-muted);
     font: 400 var(--meta-size) / 1.4 var(--font-mono);
   }
@@ -55,7 +51,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   }
   .archive-list a:is(:hover, :focus-visible) span { text-decoration: underline; }
   .archive-list a:focus-visible { outline-offset: calc(-1 * var(--focus-outline-width)); }
-  .archive-list :global(.link-arrow) { align-self: center; }
   .feed-link {
     display: inline-flex;
     align-items: center;

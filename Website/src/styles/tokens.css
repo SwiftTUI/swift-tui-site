@@ -229,7 +229,6 @@
   --display-tracking: -0.035em;
   --heading-tracking: -0.02em;
   --site-title-size: clamp(2.375rem, 1.65rem + 2.95vw, 4.25rem);
-  --list-title-size: clamp(1.3125rem, 1.125rem + 0.75vw, 1.75rem);
   --directory-entry-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
   --article-title-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
   --article-lead-size: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);

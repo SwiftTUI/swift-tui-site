@@ -85,6 +85,9 @@ check the published archives for new articles and use their site-relative DocC p
 The authored posts at `/updates/` live in `src/content/updates/*.md`. Add a
 Markdown file with a stable filename (its URL slug) and `title`, `description`,
 `published` (YYYY-MM-DD), and `kind` (`Release` or `Highlight`) frontmatter.
+Start a release title with the bare version number, as in `0.25 adds shaders
+for terminal cells`; the post page sets the rest of the title on its own line.
+Write version numbers without a `SwiftTUI` prefix in titles and body text.
 The listing sorts newest first; the post page, `/updates/rss.xml`, and sitemap
 are generated from the same collection. Posts are written for the website and
 are not imported from GitHub releases. Link to the relevant changelog or

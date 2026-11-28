@@ -1,11 +1,11 @@
 ---
-title: "SwiftTUI 0.18 improves collection scrolling and browser packaging"
+title: "0.18 improves collection scrolling and browser packaging"
 description: "Measured row geometry, composed layout fixes, and explicit Canvas or experimental DOM browser bundles."
 published: 2026-10-14
 kind: Release
 ---
 
-SwiftTUI 0.18 improves navigation through variable-height lists and tables, preserves authored layouts, and lets applications choose the browser companion they package.
+0.18 improves navigation through variable-height lists and tables, preserves authored layouts, and lets applications choose the browser companion they package.
 
 ## Keep collection geometry stable
 

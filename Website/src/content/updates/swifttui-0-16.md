@@ -1,11 +1,11 @@
 ---
-title: "SwiftTUI 0.16 connects terminal and browser scenes"
+title: "0.16 connects terminal and browser scenes"
 description: "A shared browser companion, richer accessibility semantics, and fixes across input, rendering, navigation, and shutdown."
 published: 2026-10-08
 kind: Release
 ---
 
-SwiftTUI 0.16 gives interactive terminal sessions a browser companion that shares their live scenes. Terminal launches start the companion by default on macOS, Linux, and Windows; set `SWIFTTUI_COMPANION=off` to opt out. Scene selection and pointer input follow the viewport the host presents.
+0.16 gives interactive terminal sessions a browser companion that shares their live scenes. Terminal launches start the companion by default on macOS, Linux, and Windows; set `SWIFTTUI_COMPANION=off` to opt out. Scene selection and pointer input follow the viewport the host presents.
 
 ## More content participates in accessibility
 

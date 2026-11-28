@@ -1,11 +1,11 @@
 ---
-title: "SwiftTUI 0.15 keeps up with the clock"
+title: "0.15 keeps up with the clock"
 description: "Animation and input stay responsive under heavy rendering, with semantic accessibility actions across hosts."
 published: 2026-09-25
 kind: Release
 ---
 
-SwiftTUI 0.15 focuses on what happens when an app has more to draw than the host can show. Animations now advance to the time a frame is actually consumed. If rendering falls behind, the app skips missed visual samples instead of replaying them; a finite animation can still finish on time.
+0.15 focuses on what happens when an app has more to draw than the host can show. Animations now advance to the time a frame is actually consumed. If rendering falls behind, the app skips missed visual samples instead of replaying them; a finite animation can still finish on time.
 
 The run loop also gives input a turn after skipped frames and can pull queued browser input directly. In the counter demo’s 100-click burst at 1440 × 1000, recovery fell from 9.6 seconds to 0.1 seconds without changing the app. Radial gradients do less work outside their visible support, too.
 

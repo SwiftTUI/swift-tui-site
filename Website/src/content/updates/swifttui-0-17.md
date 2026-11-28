@@ -1,11 +1,11 @@
 ---
-title: "SwiftTUI 0.17 adds a terminal reader and faster clipped text"
+title: "0.17 adds a terminal reader and faster clipped text"
 description: "Sequential terminal access, chart and terminal-pane review, and community fixes for text rendering, scrolling, and shutdown."
 published: 2026-10-12
 kind: Release
 ---
 
-SwiftTUI 0.17 adds a sequential terminal reader and reduces the work spent painting clipped text. Chart data and embedded terminal output gain semantic review controls, while scrolling and cooperative shutdown fixes keep final rows and final input reachable.
+0.17 adds a sequential terminal reader and reduces the work spent painting clipped text. Chart data and embedded terminal output gain semantic review controls, while scrolling and cooperative shutdown fixes keep final rows and final input reachable.
 
 ## Read and operate terminal apps
 
