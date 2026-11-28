@@ -162,7 +162,8 @@ const next = updates[index - 1];
     .reader {
       display: grid;
       grid-template-columns: min(28%, var(--archive-width)) minmax(0, 1fr);
-      min-block-size: calc(100svh - var(--control-height) - var(--space-4) - var(--border-width));
+      /* The viewport less the header and the footer, which are the same height. */
+      min-block-size: calc(100svh - 2 * (var(--control-height) + var(--space-4) + var(--border-width)));
     }
     .archive { border-inline-end: var(--border-width) solid var(--site-rule); }
     .archive-compact { display: none; }

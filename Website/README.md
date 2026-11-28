@@ -73,7 +73,8 @@ releases keep the per-repository curated refs.
 | `/guides/` | Developer guides grouped by topic, with separate SwiftTUI, Charts, and Terminal View API entrypoints. |
 | `/updates/` | The update archive, individual posts, and RSS feed. |
 
-GitHub and Discord are linked from the shared top bar. In development, the
+GitHub and Discord are linked from the shared top bar, and the shared footer
+links to [optional.dev](https://optional.dev/). In development, the
 server serves any composed archives in `dist/docs/`. A checkout without the
 archives links through to the published DocC site.
 

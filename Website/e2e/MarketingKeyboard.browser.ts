@@ -90,6 +90,24 @@ test.describe("navigation", () => {
   });
 });
 
+test("the footer links to optional.dev and ends a short page at the viewport edge", async ({
+  page,
+}) => {
+  for (const path of ["/", "/guides/", "/updates/"]) {
+    await page.goto(path);
+    await expect(
+      page.getByRole("contentinfo").getByRole("link", { name: "optional.dev" }),
+    ).toHaveAttribute("href", "https://optional.dev/");
+  }
+
+  // A short post fills the space between the header and the footer.
+  await page.setViewportSize({ width: 1440, height: 2400 });
+  await page.goto("/updates/swifttui-0-18-2/");
+  const footer = await page.getByRole("contentinfo").boundingBox();
+  if (!footer) throw new Error("The footer is missing");
+  expect(footer.y + footer.height).toBeCloseTo(2400, 0);
+});
+
 test("the toolbar and masthead follow system theme changes on the open page", async ({
   page,
 }) => {

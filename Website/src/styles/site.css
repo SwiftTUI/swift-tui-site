@@ -3,6 +3,8 @@
 :root { color-scheme: light dark; }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-height: 100svh;
   background: var(--site-paper);
@@ -11,7 +13,7 @@ body {
   line-height: 1.55;
 }
 
-.site-header, main { padding-inline: var(--site-gutter); }
+.site-header, main, .site-footer { padding-inline: var(--site-gutter); }
 
 .site-header {
   background: var(--site-paper);
@@ -29,15 +31,15 @@ html:has(.home-toolbar) { scroll-padding-block-start: var(--toolbar-height, var(
 }
 .site-header nav { gap: var(--section-gap); padding-block: var(--space-2); }
 .site-links { gap: var(--space-6); }
-.site-links a {
+.site-links a, .site-footer a {
   gap: var(--space-1);
   min-block-size: var(--control-height);
-  font-size: var(--body-copy-size);
   font-weight: 500;
   color: var(--site-ink);
   text-decoration: none;
 }
-.site-links a:is(:hover, [aria-current]) {
+.site-links a { font-size: var(--body-copy-size); }
+.site-links a:is(:hover, [aria-current]), .site-footer a:hover {
   text-decoration: underline;
   text-decoration-thickness: var(--space-0-5);
   text-decoration-color: var(--site-link);
@@ -130,9 +132,18 @@ html:has(.home-toolbar) { scroll-padding-block-start: var(--toolbar-height, var(
 }
 
 main {
+  flex: 1 0 auto;
   min-width: 0;
   padding-block: var(--section-gap) var(--space-24);
 }
+
+.site-footer {
+  border-block-start: var(--border-width) solid var(--site-rule);
+  color: var(--site-muted);
+  font-size: var(--utility-size);
+}
+.site-footer p { margin: 0; padding-block: var(--space-2); }
+.site-footer a { display: inline-flex; align-items: center; }
 h1, h2 { line-height: 1.08; text-wrap: balance; }
 h1 {
   margin: 0;

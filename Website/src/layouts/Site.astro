@@ -2,6 +2,7 @@
 import "../styles/tokens.css";
 import "../styles/site.css";
 import SiteHead from "../components/SiteHead.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 
 interface Props {
@@ -27,5 +28,6 @@ const { path, skipTo = "#main", ...metadata } = Astro.props;
     <main id="main" tabindex="-1">
       <slot />
     </main>
+    <SiteFooter />
   </body>
 </html>
