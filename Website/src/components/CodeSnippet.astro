@@ -74,9 +74,13 @@ const transformers: ComponentProps<typeof Code>["transformers"] = [{
     margin: 0;
   }
 
-  figcaption > span:first-child {
+  figcaption {
+    padding-inline: var(--snippet-padding);
+    border-start-start-radius: var(--radius-md);
+    border-start-end-radius: var(--radius-md);
     font-family: var(--font-mono);
-    font-size: var(--utility-size);
+  }
+  figcaption > span:first-child {
     font-weight: 500;
     overflow-wrap: anywhere;
   }
@@ -97,9 +101,11 @@ const transformers: ComponentProps<typeof Code>["transformers"] = [{
   .code-snippet :global(pre) {
     overflow-x: auto;
     margin: 0;
-    padding: var(--panel-padding);
+    padding: var(--snippet-padding);
     border: var(--border-width) solid var(--site-rule);
     border-block-start: 0;
+    border-end-start-radius: var(--radius-md);
+    border-end-end-radius: var(--radius-md);
     font-family: var(--font-mono);
     font-size: var(--source-size);
     font-variant-ligatures: none;

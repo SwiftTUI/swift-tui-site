@@ -80,7 +80,7 @@ const project = {
   </header>
   <div class="counter-example" id="demo">
     <DemoTerminal />
-    <CodeSnippet id="counter-excerpt" label="CounterView.swift on GitHub" sourceHref={counterViewSource} code={counterView} />
+    <CodeSnippet id="counter-excerpt" label="CounterView.swift" sourceHref={counterViewSource} code={counterView} />
   </div>
   <section class="run-it" id="run-it" aria-labelledby="get-started">
     <div class="setup-intro">
@@ -282,12 +282,12 @@ const project = {
     .counter-example {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: auto 1fr auto;
+      column-gap: var(--space-4);
     }
 
     .counter-example > :global(.code-snippet) {
       grid-column: 2;
       grid-row: 1 / span 2;
     }
-    .counter-example :global(.demo .panel-heading) { border-inline-end: 0; }
   }
 </style>

@@ -226,6 +226,7 @@
   --site-gutter: clamp(var(--space-4), 4vw, var(--space-16));
   --section-gap: clamp(var(--space-8), 4.5vw, var(--space-16));
   --panel-padding: clamp(var(--space-3), 1.7vw, var(--space-6));
+  --snippet-padding: clamp(var(--space-3), 1.25vw, var(--space-4));
   --display-tracking: -0.035em;
   --heading-tracking: -0.02em;
   --site-title-size: clamp(2.375rem, 1.65rem + 2.95vw, 4.25rem);

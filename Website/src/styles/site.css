@@ -174,7 +174,7 @@ a:hover { text-decoration-thickness: var(--space-0-5); }
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  min-block-size: var(--space-12);
+  min-block-size: var(--control-height);
   padding-inline: var(--panel-padding);
   border: var(--border-width) solid var(--site-rule);
   background: var(--site-chrome);
