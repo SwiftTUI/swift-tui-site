@@ -25,7 +25,7 @@ describe("docc-theme", () => {
         --link: var(--text-high-contrast);
       }
       :root {
-        --font-writer: "iA Writer Quattro S", monospace;
+        --font-sans: "IBM Plex Sans", sans-serif;
         --font-mono: "Ioskeley Mono", monospace;
       }
     `);

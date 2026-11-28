@@ -102,7 +102,7 @@ and the base rules in `src/styles/site.css`. The logo lives at
 The site follows the system's light or dark appearance.
 
 The fonts in `public/fonts/` are self-hosted. Keep the upstream OFL licenses
-beside the IBM Plex, iA Writer Quattro S, and Ioskeley Mono font files.
+beside the IBM Plex and Ioskeley Mono font files.
 
 Ioskeley Mono is the monospace face, the same one the SwiftTUI DOM renderer
 draws terminal cells with. `Scripts/subset_mono_font.sh` makes the three web

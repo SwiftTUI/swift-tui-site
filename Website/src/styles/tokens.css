@@ -261,7 +261,6 @@
   --source-max-height: 30rem;
   --focus-outline-width: 3px; /* focus-visible outline width. */
   --focus-outline-offset: 2px; /* focus-visible outline offset. */
-  --font-writer: "iA Writer Quattro S", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --font-mono: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
@@ -273,10 +272,6 @@
   --text-h5: 400 16.8px/1.1 var(--font-serif); /* Feature titles inside tabs and cards (h3 elements carry .h5). */
   --text-h6: 400 15.2px/1.1 var(--font-serif); /* Footer column headings, in color-white on the dark footer. */
   --text-card-title: 400 15px/1.5 var(--font-serif); /* Feature-card and blog-card titles (text-[0.9375rem]) in text-high-contrast. */
-  --text-body-sm: 400 14px/20px var(--font-writer); /* Nav links, buttons and the news bar (text-sm tracking-tight). */
-  --text-caption: 400 13px/1.5 var(--font-writer); /* Card descriptions, hero footnote, the Watch Demo label (text-[.8125rem]). */
-  --text-label-xs: 400 12px/16px var(--font-writer); /* Info bars and testimonial roles (text-xs). */
-  --text-quote: 400 16px/1.5 var(--font-writer); /* Testimonial blockquotes with hanging punctuation. */
   --text-code: 400 14px/20px var(--font-mono); /* Inline code and code blocks; Shiki light-plus / one-dark-pro themes. */
   --text-subheader: 400 11px/1.5 var(--font-mono); /* Uppercase eyebrow above a section heading (.subheader). */
 }
@@ -356,41 +351,6 @@
   font-weight: 400;
   letter-spacing: 0;
 }
-.body {
-  font-family: var(--font-writer);
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.body-sm {
-  font-family: var(--font-writer);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 400;
-  letter-spacing: -0.025em;
-}
-.caption {
-  font-family: var(--font-writer);
-  font-size: 13px;
-  line-height: 1.5;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.label-xs {
-  font-family: var(--font-writer);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.quote {
-  font-family: var(--font-writer);
-  font-size: 16px;
-  line-height: 1.5;
-  font-weight: 400;
-  letter-spacing: 0;
-}
 .code {
   font-family: var(--font-mono);
   font-size: 14px;
@@ -411,34 +371,6 @@
   line-height: 1.5;
   font-weight: 400;
   letter-spacing: 0.05em;
-}
-@font-face {
-  font-family: "iA Writer Quattro S";
-  src: url("/fonts/iAWriterQuattroS-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "iA Writer Quattro S";
-  src: url("/fonts/iAWriterQuattroS-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "iA Writer Quattro S";
-  src: url("/fonts/iAWriterQuattroS-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "iA Writer Quattro S";
-  src: url("/fonts/iAWriterQuattroS-BoldItalic.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
 }
 /* Ioskeley Mono is the face the SwiftTUI DOM renderer draws terminal cells
    with. These are subsets of the faces @swifttui/web ships, made by

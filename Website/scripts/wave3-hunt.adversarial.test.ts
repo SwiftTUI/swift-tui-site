@@ -837,7 +837,7 @@ const tail = `
         --a: #ffffff;
       }
       :root {
-        --font-writer: "iA Writer Quattro S", monospace;
+        --font-sans: "IBM Plex Sans", sans-serif;
         --font-mono: "Ioskeley Mono", monospace;
       }
 `;
