@@ -2,6 +2,8 @@ current:
   swiftTUI: 0.26.0
   charts: 0.22.0
   terminalView: 0.22.0
+  effects: 0.1.0
+  transitions: 0.1.0
   swiftUI: 0.22.0
   android: 0.22.1
   web: 0.22.1
@@ -17,6 +19,12 @@ repos:
   swift-tui-terminal-view:
     url: https://github.com/SwiftTUI/swift-tui-terminal-view
     doccMount: docs/terminal-view
+  swift-tui-effects:
+    url: https://github.com/SwiftTUI/swift-tui-effects
+    doccMount: docs/effects
+  swift-tui-transitions:
+    url: https://github.com/SwiftTUI/swift-tui-transitions
+    doccMount: docs/transitions
   swift-tui-swiftui:
     url: https://github.com/SwiftTUI/swift-tui-swiftui
   swift-tui-web:

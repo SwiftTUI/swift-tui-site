@@ -32,11 +32,11 @@ bun run --cwd Website dev         # local dev server
 bun run --cwd Website build       # astro build (site only)
 bun run --cwd Website build:full  # wasm demo + site + DocC
 bun run --cwd Website docc-theme  # regenerate the DocC theme from the tokens
-Scripts/build_docc_site.sh        # compose DocC (also via Website build:docc)
+bun run --cwd Website build:docc  # compose archives and link the catalogs
 ```
 
 `//:swift_tui_site_native_gate` in the org root runs: install (frozen) +
-`check` + `build` + `build_docc_site.sh`.
+`check` + `build` + `build:docc`.
 
 ## Styling
 

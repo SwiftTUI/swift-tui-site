@@ -974,6 +974,10 @@ async function composeFixture() {
     "docs/data/documentation/swifttui.json": '{"title":"SwiftTUI"}',
     "docs/charts/data/documentation/swifttuicharts/chart.json":
       '{"title":"Chart"}',
+    "docs/effects/data/documentation/swifttuieffects/getting-started.json":
+      '{"title":"Add effects to a view"}',
+    "docs/transitions/data/documentation/swifttuitransitions/getting-started.json":
+      '{"title":"Animate a view with a transition"}',
     "docs/terminal-view/data/documentation/swifttuiterminalview/terminalview.json":
       '{"title":"TerminalView"}',
     "index.html": "Site",
@@ -981,6 +985,9 @@ async function composeFixture() {
     "docs/charts/index.html":
       "<html><head></head><body>Charts shell</body></html>",
     "docs/index/index.json": "Search index",
+    "docs/effects/index.html": "<html><head></head><body>Effects</body></html>",
+    "docs/transitions/index.html":
+      "<html><head></head><body>Transitions</body></html>",
     "docs/terminal-view/index.html":
       "<html><head></head><body>Terminal view shell</body></html>",
     _redirects: "/docs/documentation/* /docs/ 200\n",

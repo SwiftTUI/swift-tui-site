@@ -21,12 +21,15 @@ export const dataProjects = {
 } as const;
 
 const viewsPath = "docs/data/documentation/swifttuiviews";
-const dataPaths = ["docs/data", "docs/charts/data", "docs/terminal-view/data"];
-const shellPaths = [
-  "docs/index.html",
-  "docs/charts/index.html",
-  "docs/terminal-view/index.html",
+const mounts = [
+  "docs",
+  "docs/charts",
+  "docs/terminal-view",
+  "docs/effects",
+  "docs/transitions",
 ];
+const dataPaths = mounts.map((mount) => `${mount}/data`);
+const shellPaths = mounts.map((mount) => `${mount}/index.html`);
 const fileLimit = 20_000;
 const sizeLimit = 25 * 1024 * 1024;
 
@@ -87,19 +90,13 @@ export async function composeCloudflare(
   await rm(join(site, "webexample"), { recursive: true, force: true });
   await cp(webExampleDist, join(site, "webexample"), { recursive: true });
   await fingerprintWebExample(site);
-  await rm(join(site, "docs/documentation"), { recursive: true, force: true });
-  await rm(join(site, "docs/charts/documentation"), {
-    recursive: true,
-    force: true,
-  });
-  await rm(join(site, "docs/terminal-view/documentation"), {
-    recursive: true,
-    force: true,
-  });
-  // This compiler digest supports linking from other documentation archives.
-  // Browser pages use data/ and index/ instead. Preserve the complete input
-  // archive while excluding this potentially oversized digest from Pages.
-  for (const path of ["docs", "docs/charts", "docs/terminal-view"]) {
+  // Pages rewrites each documentation route to the shell for its archive.
+  // Browser pages do not use the compiler's cross-archive linking digest.
+  for (const path of mounts) {
+    await rm(join(site, path, "documentation"), {
+      recursive: true,
+      force: true,
+    });
     await rm(join(site, path, "linkable-entities.json"), { force: true });
   }
 

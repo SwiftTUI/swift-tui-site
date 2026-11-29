@@ -70,7 +70,7 @@ releases keep the per-repository curated refs.
 | Page | Content |
 | --- | --- |
 | `/` | The original logo and tagline, the interactive counter with its copyable Swift view, and the “Get Started” instructions for adding SwiftTUI to an app or running the counter locally. |
-| `/guides/` | Developer guides grouped by topic, with separate SwiftTUI, Charts, and Terminal View API entrypoints. |
+| `/guides/` | Developer guides grouped by topic, with links to the framework and library API references. |
 | `/updates/` | The update archive, individual posts, and RSS feed. |
 
 GitHub and Discord are linked from the shared top bar, and the shared footer

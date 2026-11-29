@@ -64,6 +64,9 @@ source tag is selected separately so a demo packaging repair can ship without
 republishing the framework. Local builds and deployments use that pin by
 default; the optional `counter_demo_ref` workflow input overrides it.
 
+The documentation build adds library links to the DocC landing page and the guide index.
+The marketing site uses the same links in its documentation directory.
+
 Local documentation builds and website deployments default to each curated
 ref in `docc-repos.yml`. A new component release does not automatically advance
 the documentation or demo selection. Build logs record each archive's exact
@@ -92,11 +95,11 @@ The dispatch-only deployment workflow builds the complete site, then runs
 contains three independent static deployments, each checked against the Free
 plan's 20,000-file and 25 MiB single-file limits:
 
-- `site/`: the website, all three DocC application shells and search indexes, and
+- `site/`: the website, the DocC application shells and search indexes, and
   the compressed browser demo, deployed to the project selected by the
   `CLOUDFLARE_PAGES_PROJECT` repository variable (default: `swift-tui`).
 - `views/`: SwiftTUIViews DocC JSON, deployed to `swift-tui-docc-views`.
-- `other/`: the remaining framework, Charts, and TerminalView DocC JSON, plus
+- `other/`: the remaining framework and library DocC JSON, plus
   any complete Views symbol directories that overflow the first data project's
   budget, deployed to `swift-tui-docc-data`. Composition moves the largest
   directories that fit its remaining capacity and generates matching specific

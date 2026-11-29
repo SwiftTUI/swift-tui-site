@@ -1,8 +1,10 @@
-// The hosted articles come from the three archives in docs/docc-repos.yml.
+// The hosted articles come from the archives in docs/docc-repos.yml.
 const core = "/docs/documentation";
 const views = `${core}/swifttuiviews`;
 const runtime = `${core}/swifttuiruntime`;
 const charts = "/docs/charts/documentation/swifttuicharts";
+const effects = "/docs/effects/documentation/swifttuieffects";
+const transitions = "/docs/transitions/documentation/swifttuitransitions";
 const terminalView = "/docs/terminal-view/documentation/swifttuiterminalview";
 
 interface GuideTopic {
@@ -11,6 +13,11 @@ interface GuideTopic {
   description: string;
   guides: [title: string, href: `/docs/${string}`][];
 }
+
+export const animationGuides: GuideTopic["guides"] = [
+  ["Add effects to a view", `${effects}/getting-started`],
+  ["Animate a view with a transition", `${transitions}/getting-started`],
+];
 
 export const guideTopics: GuideTopic[] = [
   {
@@ -83,6 +90,7 @@ export const guideTopics: GuideTopic[] = [
       ["Authoring Styles", `${views}/authoring-styles`],
       ["Testing Styles", `${views}/testing-styles`],
       ["Animating Views", `${views}/animating-views`],
+      ...animationGuides,
       [
         "Loading and Playing Animated GIFs",
         `${core}/swifttuianimatedimage#Loading-and-playing-a-GIF`,
@@ -161,8 +169,14 @@ export const guideTopics: GuideTopic[] = [
 ];
 
 export const doccGuideIndex = `${core}/swifttui/guides`;
+export const libraryArchives = [
+  ["SwiftTUI Charts", charts],
+  ["SwiftTUI Effects", effects],
+  ["SwiftTUI Transitions", transitions],
+  ["SwiftTUI Terminal View", "/docs/terminal-view/documentation/"],
+] as const;
+
 export const apiArchives = [
   ["SwiftTUI", `${core}/`],
-  ["SwiftTUI Charts", charts],
-  ["SwiftTUI Terminal View", "/docs/terminal-view/documentation/"],
-];
+  ...libraryArchives,
+] as const;

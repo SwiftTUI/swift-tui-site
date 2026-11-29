@@ -54,7 +54,7 @@ if [[ ! -f "$composed_wasm_path" ]]; then
   fail "missing composed WebExample wasm at $composed_wasm_path"
 fi
 
-"$site_root/Scripts/build_docc_site.sh"
+bun run --cwd "$website_dir" build:docc
 bun run "$website_dir/scripts/compose-cloudflare.ts"
 
 printf '[check_site] ok\n'

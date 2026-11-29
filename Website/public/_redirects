@@ -22,6 +22,12 @@
 /docs/terminal-view/documentation /docs/terminal-view/ 200
 /docs/terminal-view/documentation/* /docs/terminal-view/ 200
 
+/docs/effects/documentation /docs/effects/ 200
+/docs/effects/documentation/* /docs/effects/ 200
+
+/docs/transitions/documentation /docs/transitions/ 200
+/docs/transitions/documentation/* /docs/transitions/ 200
+
 # Previously published marketing pages.
 /pipeline /docs/documentation/swifttuiruntime/runtime-render-pipeline 301
 /pipeline/* /docs/documentation/swifttuiruntime/runtime-render-pipeline 301

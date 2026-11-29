@@ -42,6 +42,10 @@ async function fixture() {
     "docs/data/documentation/swifttui.json": '{"title":"SwiftTUI"}',
     "docs/charts/data/documentation/swifttuicharts/chart.json":
       '{"title":"Chart"}',
+    "docs/effects/data/documentation/swifttuieffects/getting-started.json":
+      '{"title":"Add effects to a view"}',
+    "docs/transitions/data/documentation/swifttuitransitions/getting-started.json":
+      '{"title":"Animate a view with a transition"}',
     "docs/terminal-view/data/documentation/swifttuiterminalview/terminalview.json":
       '{"title":"TerminalView"}',
   };
@@ -52,12 +56,19 @@ async function fixture() {
     "docs/charts/index.html":
       "<html><head></head><body>Charts shell</body></html>",
     "docs/index/index.json": "Search index",
+    "docs/effects/index.html": "<html><head></head><body>Effects</body></html>",
+    "docs/transitions/index.html":
+      "<html><head></head><body>Transitions</body></html>",
     "docs/terminal-view/index.html":
       "<html><head></head><body>Terminal view shell</body></html>",
     "docs/documentation/swifttuiviews/palettestyle/index.html":
       "Duplicate shell",
     "docs/charts/documentation/swifttuicharts/chart/index.html":
       "Duplicate charts shell",
+    "docs/effects/documentation/swifttuieffects/getting-started/index.html":
+      "Duplicate effects shell",
+    "docs/transitions/documentation/swifttuitransitions/getting-started/index.html":
+      "Duplicate transitions shell",
     "docs/terminal-view/documentation/swifttuiterminalview/terminalview/index.html":
       "Duplicate terminal view shell",
     _redirects: "/docs/documentation/* /docs/ 200\n",
@@ -95,7 +106,7 @@ test("preserves every DocC data byte and keeps shells, search, and demo on the m
     f.output,
     "release-sha",
   );
-  expect(counts).toEqual({ views: 3, other: 5, site: 20 });
+  expect(counts).toEqual({ views: 3, other: 7, site: 22 });
   for (const [path, content] of Object.entries(f.data)) {
     const shard = path.includes("/swifttuiviews/") ? "views" : "other";
     expect(await readFile(join(f.output, shard, path), "utf8")).toBe(content);
@@ -130,17 +141,21 @@ test("preserves every DocC data byte and keeps shells, search, and demo on the m
 
 test("excludes oversized compiler linking digests without changing the input archives", async () => {
   const f = await fixture();
-  const paths = ["docs", "docs/charts", "docs/terminal-view"].map((path) =>
-    join(path, "linkable-entities.json"),
-  );
+  const paths = [
+    "docs",
+    "docs/charts",
+    "docs/terminal-view",
+    "docs/effects",
+    "docs/transitions",
+  ].map((path) => join(path, "linkable-entities.json"));
   for (const path of paths) {
     await writeFile(join(f.website, path), "compiler digest");
     await truncate(join(f.website, path), 25 * 1024 * 1024);
   }
   expect(await composeCloudflare(f.website, f.demo, f.output, "sha")).toEqual({
     views: 3,
-    other: 5,
-    site: 20,
+    other: 7,
+    site: 22,
   });
   for (const path of paths) {
     await rejects(stat(join(f.output, "site", path)), { code: "ENOENT" });
@@ -175,6 +190,11 @@ test("uses immutable data URLs with the views rule ahead of the general data rul
   expect(redirects).toContain(
     `/docs/terminal-view/data/* ${urls.other}/docs/terminal-view/data/:splat 302`,
   );
+  for (const mount of ["effects", "transitions"]) {
+    expect(redirects).toContain(
+      `/docs/${mount}/data/* ${urls.other}/docs/${mount}/data/:splat 302`,
+    );
+  }
   expect(redirects).toContain("/docs/documentation/* /docs/ 200");
   await writeDataRedirects(f.output, urls);
   expect(await readFile(join(f.output, "site/_redirects"), "utf8")).toBe(
@@ -208,8 +228,8 @@ test("moves overflowing Views directories into spare data capacity and routes ev
     }
   }
   expect(
-    await composeCloudflare(f.website, f.demo, f.output, "sha", 20),
-  ).toEqual({ views: 17, other: 20, site: 20 });
+    await composeCloudflare(f.website, f.demo, f.output, "sha", 22),
+  ).toEqual({ views: 17, other: 22, site: 22 });
   for (const [name, count, shard] of [
     ["large", 15, "other"],
     ["small", 14, "views"],
@@ -370,15 +390,11 @@ test("new data deployments cannot reuse a cached routing script", async () => {
       /src="\/(docc-data-routing\.[a-f0-9]{64}\.js)"/,
     )?.[1];
     expect(path).toBeDefined();
-    expect(
-      await readFile(join(f.output, "site/docs/charts/index.html"), "utf8"),
-    ).toContain(`src="/${path}"`);
-    expect(
-      await readFile(
-        join(f.output, "site/docs/terminal-view/index.html"),
-        "utf8",
-      ),
-    ).toContain(`src="/${path}"`);
+    for (const mount of ["charts", "terminal-view", "effects", "transitions"]) {
+      expect(
+        await readFile(join(f.output, `site/docs/${mount}/index.html`), "utf8"),
+      ).toContain(`src="/${path}"`);
+    }
     const body = await readFile(join(f.output, "site", path!), "utf8");
     expect(path).toBe(
       `docc-data-routing.${createHash("sha256").update(body).digest("hex")}.js`,

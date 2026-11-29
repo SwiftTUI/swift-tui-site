@@ -231,7 +231,7 @@ jobs:
         working-directory: swift-tui-site
         env:
           DOCC_SOURCE_REF: ${{ inputs.docs_ref }}
-        run: Scripts/build_docc_site.sh
+        run: bun run --cwd Website build:docc
 
       - name: Compose Cloudflare Pages artifacts
         shell: bash

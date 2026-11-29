@@ -17,3 +17,15 @@ swiftRepos:
     doccCommand: Scripts/build_docc_archive.sh --hosting-base-path docs/terminal-view --output-path .build-docs
     outputPath: .build-docs
     mountPath: docs/terminal-view
+  - name: swift-tui-effects
+    repository: SwiftTUI/swift-tui-effects
+    ref: 0.1.0
+    doccCommand: swift package --build-system native --allow-writing-to-directory .build/site-docs generate-documentation --target SwiftTUIEffects --transform-for-static-hosting --hosting-base-path docs/effects --output-path .build/site-docs
+    outputPath: .build/site-docs
+    mountPath: docs/effects
+  - name: swift-tui-transitions
+    repository: SwiftTUI/swift-tui-transitions
+    ref: 0.1.0
+    doccCommand: swift package --build-system native --allow-writing-to-directory .build/site-docs generate-documentation --target SwiftTUITransitions --transform-for-static-hosting --hosting-base-path docs/transitions --output-path .build/site-docs
+    outputPath: .build/site-docs
+    mountPath: docs/transitions

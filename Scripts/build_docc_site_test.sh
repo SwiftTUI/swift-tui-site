@@ -13,18 +13,17 @@ trap 'rm -rf "$tmp_dir"' EXIT
 site_root="$tmp_dir/site"
 source_parent="$tmp_dir/parent"
 source_checkout="$source_parent/source"
-charts_checkout="$source_parent/charts-source"
-terminalview_checkout="$source_parent/terminalview-source"
+libraries=(charts terminal-view effects transitions)
 
 mkdir -p "$site_root/Scripts" "$site_root/docs" "$site_root/Website/dist" \
   "$site_root/Website/docs-theme" \
-  "$source_checkout" "$charts_checkout" "$terminalview_checkout"
+  "$source_checkout"
 cp "$build_script" "$site_root/Scripts/build_docc_site.sh"
 cp "$(dirname "$build_script")/apply_docc_theme.sh" "$site_root/Scripts/apply_docc_theme.sh"
 printf '{"theme":{}}\n' > "$site_root/Website/docs-theme/theme-settings.json"
 printf '/* fixture theme */\n' > "$site_root/Website/docs-theme/docs-theme.css"
 
-# Three fixture repos have distinct mounts. All must survive composition.
+# Each fixture repository has its own mount.
 cat > "$site_root/docs/docc-repos.yml" <<'EOF'
 swiftRepos:
   - name: swift-tui
@@ -33,19 +32,25 @@ swiftRepos:
     doccCommand: ./make-docs.sh
     outputPath: .build-docs
     mountPath: docs
-  - name: swift-tui-charts
-    repository: SwiftTUI/swift-tui-charts
-    ref: charts-fixture
-    doccCommand: ./make-docs.sh
-    outputPath: .build-docs
-    mountPath: docs/charts
-  - name: swift-tui-terminal-view
-    repository: SwiftTUI/swift-tui-terminal-view
-    ref: terminalview-fixture
-    doccCommand: ./make-docs.sh
-    outputPath: .build-docs
-    mountPath: docs/terminal-view
 EOF
+for library in "${libraries[@]}"; do
+  cat >> "$site_root/docs/docc-repos.yml" <<EOF
+  - name: swift-tui-$library
+    repository: SwiftTUI/swift-tui-$library
+    ref: $library-fixture
+    doccCommand: ./make-docs.sh
+    outputPath: .build-docs
+    mountPath: docs/$library
+EOF
+  mkdir "$source_parent/$library"
+  cat > "$source_parent/$library/make-docs.sh" <<EOF
+#!/bin/sh
+set -eu
+mkdir -p .build-docs
+echo 'local overlay $library docs' > .build-docs/index.html
+EOF
+  chmod +x "$source_parent/$library/make-docs.sh"
+done
 
 git -C "$source_parent" init -q
 
@@ -59,37 +64,20 @@ printf '<html><head><title>x</title></head><body>shell</body></html>\n' \
 EOF
 chmod +x "$source_checkout/make-docs.sh"
 
-cat > "$charts_checkout/make-docs.sh" <<'EOF'
-#!/usr/bin/env bash
-set -euo pipefail
-mkdir -p .build-docs
-printf 'local overlay charts docs\n' > .build-docs/index.html
-EOF
-chmod +x "$charts_checkout/make-docs.sh"
-
-cat > "$terminalview_checkout/make-docs.sh" <<'EOF'
-#!/usr/bin/env bash
-set -euo pipefail
-mkdir -p .build-docs
-printf 'local overlay terminalview docs\n' > .build-docs/index.html
-EOF
-chmod +x "$terminalview_checkout/make-docs.sh"
-
 SWIFTTUI_CHECKOUT="$source_checkout" \
-SWIFTTUI_CHARTS_CHECKOUT="$charts_checkout" \
-SWIFTTUI_TERMINAL_VIEW_CHECKOUT="$terminalview_checkout" \
+SWIFTTUI_CHARTS_CHECKOUT="$source_parent/charts" \
+SWIFTTUI_TERMINAL_VIEW_CHECKOUT="$source_parent/terminal-view" \
+SWIFTTUI_EFFECTS_CHECKOUT="$source_parent/effects" \
+SWIFTTUI_TRANSITIONS_CHECKOUT="$source_parent/transitions" \
 DOCC_SOURCE_REF=nonexistent-remote-ref \
   "$site_root/Scripts/build_docc_site.sh" >/dev/null
 
 grep -q "local overlay docs" "$site_root/Website/dist/docs/index.html"
-grep -q "local overlay charts docs" "$site_root/Website/dist/docs/charts/index.html"
-grep -q "local overlay terminalview docs" "$site_root/Website/dist/docs/terminal-view/index.html"
-# The charts mount lives INSIDE the framework mount; re-check the framework
-# index after both copies to prove the second archive did not overwrite it.
-grep -q "local overlay docs" "$site_root/Website/dist/docs/index.html"
-# The site theme lands in every mount, and every shell with a <head> links
-# its own mount's stylesheet by absolute path.
-for mount in docs docs/charts docs/terminal-view; do
+for library in "${libraries[@]}"; do
+  grep -q "local overlay $library docs" "$site_root/Website/dist/docs/$library/index.html"
+done
+# Each shell uses the stylesheet for its own mount.
+for mount in docs "${libraries[@]/#/docs/}"; do
   test -f "$site_root/Website/dist/$mount/theme-settings.json"
   test -f "$site_root/Website/dist/$mount/docs-theme.css"
 done
@@ -109,7 +97,9 @@ fi
 # test needs no network, credentials, or user Git configuration.
 remote_root="$tmp_dir/remotes"
 mkdir -p "$remote_root"
-while read -r repo tag; do
+for repo in swift-tui "${libraries[@]/#/swift-tui-}"; do
+  tag=fixture
+  if [[ "$repo" != swift-tui ]]; then tag="${repo#swift-tui-}-fixture"; fi
   remote="$remote_root/$repo"
   git -c init.defaultBranch=main init -q "$remote"
   printf '#!/bin/sh\nmkdir -p .build-docs\nprintf "tagged %s\\n" > .build-docs/index.html\n' \
@@ -124,26 +114,25 @@ while read -r repo tag; do
   git -C "$remote" add make-docs.sh
   git -C "$remote" -c core.hooksPath=/dev/null -c commit.gpgsign=false \
     -c user.name=Fixture -c user.email=fixture@example.invalid commit -qm head
-done <<'EOF'
-swift-tui fixture
-swift-tui-charts charts-fixture
-swift-tui-terminal-view terminalview-fixture
-EOF
+done
 
 git_config="$tmp_dir/gitconfig"
 git config --file "$git_config" "url.file://$remote_root/.insteadOf" https://github.com/SwiftTUI/
 export GIT_CONFIG_GLOBAL="$git_config" GIT_CONFIG_NOSYSTEM=1
-unset SWIFTTUI_CHECKOUT SWIFTTUI_CHARTS_CHECKOUT SWIFTTUI_TERMINAL_VIEW_CHECKOUT DOCC_SOURCE_REF
+unset SWIFTTUI_CHECKOUT SWIFTTUI_CHARTS_CHECKOUT SWIFTTUI_TERMINAL_VIEW_CHECKOUT \
+  SWIFTTUI_EFFECTS_CHECKOUT SWIFTTUI_TRANSITIONS_CHECKOUT DOCC_SOURCE_REF
 
 "$site_root/Scripts/build_docc_site.sh" > "$tmp_dir/tagged.log" 2>&1
 grep -q 'tagged swift-tui$' "$site_root/Website/dist/docs/index.html"
-grep -q 'tagged swift-tui-charts$' "$site_root/Website/dist/docs/charts/index.html"
-grep -q 'tagged swift-tui-terminal-view$' "$site_root/Website/dist/docs/terminal-view/index.html"
+for library in "${libraries[@]}"; do
+  grep -q "tagged swift-tui-$library$" "$site_root/Website/dist/docs/$library/index.html"
+done
 
 DOCC_SOURCE_REF=main "$site_root/Scripts/build_docc_site.sh" > "$tmp_dir/head.log" 2>&1
 grep -q 'head swift-tui$' "$site_root/Website/dist/docs/index.html"
-grep -q 'head swift-tui-charts$' "$site_root/Website/dist/docs/charts/index.html"
-grep -q 'head swift-tui-terminal-view$' "$site_root/Website/dist/docs/terminal-view/index.html"
+for library in "${libraries[@]}"; do
+  grep -q "head swift-tui-$library$" "$site_root/Website/dist/docs/$library/index.html"
+done
 grep -q "ref=main revision=$(git -C "$remote_root/swift-tui" rev-parse HEAD)" "$tmp_dir/head.log"
 
 for invalid_ref in missing-ref --help 'main;echo'; do

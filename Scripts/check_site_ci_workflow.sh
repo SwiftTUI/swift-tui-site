@@ -48,14 +48,16 @@ require_text "WebAssembly.compile" "$deploy_workflow"
 require_text "Website/scripts/compose-cloudflare.ts" "$deploy_workflow"
 require_text "Website/scripts/deploy-docc-data.ts" "$deploy_workflow"
 require_text ".swift-version" "$deploy_workflow"
-# All DocC archives ship shell-copy-pruned: the framework mount and the
-# Charts mount each rely on the /docs*/documentation _redirects rewrites.
-require_text 'docs/documentation' "$site_root/Website/scripts/compose-cloudflare.ts"
-require_text 'docs/charts/documentation' "$site_root/Website/scripts/compose-cloudflare.ts"
-require_text 'docs/terminal-view/documentation' "$site_root/Website/scripts/compose-cloudflare.ts"
-# The deploy stays clean-clone for siblings: no direct Charts checkout either.
-forbid_text "repository: SwiftTUI/swift-tui-charts" "$deploy_workflow"
-forbid_text "repository: SwiftTUI/swift-tui-terminal-view" "$deploy_workflow"
+require_text "build:docc" "$deploy_workflow"
+for mount in docs docs/charts docs/terminal-view docs/effects docs/transitions; do
+  require_text "\"$mount\"" "$site_root/Website/scripts/compose-cloudflare.ts"
+  require_text "/$mount/documentation/* /$mount/ 200" "$site_root/Website/public/_redirects"
+done
+
+# The deployment fetches the release refs in the manifest.
+for repo in charts terminal-view effects transitions; do
+  forbid_text "repository: SwiftTUI/swift-tui-$repo" "$deploy_workflow"
+done
 
 require_text "Scripts/check_site.sh" "$test_workflow"
 require_text ".swift-version" "$test_workflow"

@@ -10,6 +10,8 @@ set -euo pipefail
 # Local checkout inputs:
 #   swift-tui        -> SWIFTTUI_CHECKOUT
 #   swift-tui-charts -> SWIFTTUI_CHARTS_CHECKOUT
+#   swift-tui-effects -> SWIFTTUI_EFFECTS_CHECKOUT
+#   swift-tui-transitions -> SWIFTTUI_TRANSITIONS_CHECKOUT
 #   swift-tui-terminal-view -> SWIFTTUI_TERMINAL_VIEW_CHECKOUT
 #
 # When the variable for a repo is set it MUST point at an existing directory —
@@ -51,6 +53,8 @@ checkout_variable_for_repo() {
   case "$1" in
   swift-tui) printf 'SWIFTTUI_CHECKOUT' ;;
   swift-tui-charts) printf 'SWIFTTUI_CHARTS_CHECKOUT' ;;
+  swift-tui-effects) printf 'SWIFTTUI_EFFECTS_CHECKOUT' ;;
+  swift-tui-transitions) printf 'SWIFTTUI_TRANSITIONS_CHECKOUT' ;;
   swift-tui-terminal-view) printf 'SWIFTTUI_TERMINAL_VIEW_CHECKOUT' ;;
   *) printf '' ;;
   esac
