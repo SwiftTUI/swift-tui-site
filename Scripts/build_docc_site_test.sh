@@ -122,6 +122,12 @@ export GIT_CONFIG_GLOBAL="$git_config" GIT_CONFIG_NOSYSTEM=1
 unset SWIFTTUI_CHECKOUT SWIFTTUI_CHARTS_CHECKOUT SWIFTTUI_TERMINAL_VIEW_CHECKOUT \
   SWIFTTUI_EFFECTS_CHECKOUT SWIFTTUI_TRANSITIONS_CHECKOUT DOCC_SOURCE_REF
 
+# A site-owned source selection binds the public tag to its commit.
+effects_revision=$(git -C "$remote_root/swift-tui-effects" rev-parse 'effects-fixture^{commit}')
+awk -v revision="$effects_revision" '{ print; if ($0 == "    ref: effects-fixture") print "    revision: " revision }' \
+  "$site_root/docs/docc-repos.yml" > "$tmp_dir/manifest"
+cp "$tmp_dir/manifest" "$site_root/docs/docc-repos.yml"
+
 "$site_root/Scripts/build_docc_site.sh" > "$tmp_dir/tagged.log" 2>&1
 grep -q 'tagged swift-tui$' "$site_root/Website/dist/docs/index.html"
 for library in "${libraries[@]}"; do
@@ -134,6 +140,14 @@ for library in "${libraries[@]}"; do
   grep -q "head swift-tui-$library$" "$site_root/Website/dist/docs/$library/index.html"
 done
 grep -q "ref=main revision=$(git -C "$remote_root/swift-tui" rev-parse HEAD)" "$tmp_dir/head.log"
+
+sed "s/$effects_revision/0000000000000000000000000000000000000000/" "$tmp_dir/manifest" > "$site_root/docs/docc-repos.yml"
+if "$site_root/Scripts/build_docc_site.sh" > "$tmp_dir/mismatch.log" 2>&1; then
+  echo "[build_docc_site_test] mismatched tag revision passed" >&2
+  exit 1
+fi
+grep -q "swift-tui-effects tag effects-fixture resolved to $effects_revision, expected" "$tmp_dir/mismatch.log"
+cp "$tmp_dir/manifest" "$site_root/docs/docc-repos.yml"
 
 for invalid_ref in missing-ref --help 'main;echo'; do
   if DOCC_SOURCE_REF="$invalid_ref" "$site_root/Scripts/build_docc_site.sh" > "$tmp_dir/invalid.log" 2>&1; then

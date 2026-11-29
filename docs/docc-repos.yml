@@ -20,12 +20,14 @@ swiftRepos:
   - name: swift-tui-effects
     repository: SwiftTUI/swift-tui-effects
     ref: 0.1.0
+    revision: 25228fd05779c55f595501019c8c04c873e0ad20
     doccCommand: swift package --build-system native --allow-writing-to-directory .build/site-docs generate-documentation --target SwiftTUIEffects --transform-for-static-hosting --hosting-base-path docs/effects --output-path .build/site-docs
     outputPath: .build/site-docs
     mountPath: docs/effects
   - name: swift-tui-transitions
     repository: SwiftTUI/swift-tui-transitions
     ref: 0.1.0
+    revision: f676f46b807faf5c0c6d0196104044a836a0e3ee
     doccCommand: swift package --build-system native --allow-writing-to-directory .build/site-docs generate-documentation --target SwiftTUITransitions --transform-for-static-hosting --hosting-base-path docs/transitions --output-path .build/site-docs
     outputPath: .build/site-docs
     mountPath: docs/transitions

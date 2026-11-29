@@ -70,7 +70,8 @@ The marketing site uses the same links in its documentation directory.
 Local documentation builds and website deployments default to each curated
 ref in `docc-repos.yml`. A new component release does not automatically advance
 the documentation or demo selection. Build logs record each archive's exact
-fetched revision. To preview all current branches, explicitly set the optional
+fetched revision. For an archive with a `revision` field, the build checks the selected tag against that commit.
+To preview all current branches, explicitly set the optional
 `docs_ref` workflow input or `DOCC_SOURCE_REF` environment variable to `main`;
 a shared tag is also accepted. A missing ref fails the build. The local
 checkout variables take precedence over the ref override for source overlays.

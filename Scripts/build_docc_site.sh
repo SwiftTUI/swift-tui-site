@@ -260,7 +260,10 @@ for entry in entries:
                  "list the containing mount first" % (mount, earlier))
     mounts.append(mount)
     entry["mountPath"] = mount
-    print("\t".join(entry[key] for key in required))
+    revision = entry.get("revision", "")
+    if "revision" in entry and not re.fullmatch("[0-9a-f]{40}", revision):
+        fail("%s: revision must be a full commit SHA" % entry["name"])
+    print("\t".join([entry[key] for key in required] + [revision]))
 
 if not entries:
     fail("no swiftRepos entries found")
@@ -370,7 +373,7 @@ PY
 
 # Validate every entry before anything is deleted.
 mounts=()
-while IFS=$'\t' read -r repo_name repository ref docc_command output_path mount_path; do
+while IFS=$'\t' read -r repo_name repository ref docc_command output_path mount_path revision; do
   ref="${DOCC_SOURCE_REF:-$ref}"
   if ! [[ "$ref" =~ $ref_pattern ]]; then
     printf '[build_docc_site] %s ref must be a branch, tag, or commit ID: %s\n' \
@@ -387,7 +390,7 @@ rm -rf "$work_root"
 mkdir -p "$work_root"
 
 composed=()
-while IFS=$'\t' read -r repo_name repository ref docc_command output_path mount_path; do
+while IFS=$'\t' read -r repo_name repository ref docc_command output_path mount_path revision; do
   ref="${DOCC_SOURCE_REF:-$ref}"
   clone_dir="${work_root}/${repo_name}"
   output_root="${website_dist}/${mount_path}"
@@ -432,10 +435,18 @@ while IFS=$'\t' read -r repo_name repository ref docc_command output_path mount_
   (
     cd "$clone_dir"
     if [ "$using_source_checkout" -eq 0 ]; then
-      git fetch --tags origin -- "$ref" >/dev/null
+      fetch_ref="$ref"
+      if [ -n "$revision" ] && [ -z "$DOCC_SOURCE_REF" ]; then
+        fetch_ref="refs/tags/$ref"
+      fi
+      git fetch --tags origin -- "$fetch_ref" >/dev/null
       git checkout --quiet --detach FETCH_HEAD
-      printf '[build_docc_site] source %s ref=%s revision=%s\n' \
-        "$repo_name" "$ref" "$(git rev-parse HEAD)"
+      actual=$(git rev-parse HEAD)
+      if [ -n "$revision" ] && [ -z "$DOCC_SOURCE_REF" ] && [ "$actual" != "$revision" ]; then
+        printf '[build_docc_site] %s tag %s resolved to %s, expected %s\n' "$repo_name" "$ref" "$actual" "$revision" >&2
+        exit 1
+      fi
+      printf '[build_docc_site] source %s ref=%s revision=%s\n' "$repo_name" "$ref" "$actual"
     else
       printf '[build_docc_site] source %s local-checkout=%s\n' \
         "$repo_name" "$source_checkout"
