@@ -29,10 +29,10 @@
 /docs/transitions/documentation/* /docs/transitions/ 200
 
 # Previously published marketing pages.
-/pipeline /docs/documentation/swifttuiruntime/runtime-render-pipeline 301
-/pipeline/* /docs/documentation/swifttuiruntime/runtime-render-pipeline 301
-/differences-from-swiftui /docs/documentation/swifttuiviews/coming-from-swiftui 301
-/differences-from-swiftui/* /docs/documentation/swifttuiviews/coming-from-swiftui 301
+/pipeline /docs/documentation/swifttuiruntime 301
+/pipeline/* /docs/documentation/swifttuiruntime 301
+/differences-from-swiftui /docs/documentation/swifttuiviews 301
+/differences-from-swiftui/* /docs/documentation/swifttuiviews 301
 /capabilities /guides/ 301
 /capabilities/* /guides/ 301
 /compare /guides/ 301

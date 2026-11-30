@@ -9,7 +9,7 @@ kind: Release
 
 ## A breaking change for custom WebHost clients
 
-WebHost serves a running app to a browser, either as the [browser companion](/docs/documentation/swifttuiwebhostcli/browser-companion) of a terminal session or alone with `--web`. Its launch URL carries a token that grants operation of the app.
+WebHost serves a running app to a browser, either as the [browser companion](https://github.com/SwiftTUI/swift-tui/blob/0.26.0/Platforms/WebHost/Sources/SwiftTUIWebHostCLI/SwiftTUIWebHostCLI.docc/Browser-Companion.md) of a terminal session or alone with `--web`. Its launch URL carries a token that grants operation of the app.
 
 Before 0.26, opening the launch URL set a cookie that also authorized the scene manifest and the scene socket. 0.26 keeps the token out of cookies. A request to either endpoint that carries only a cookie gets HTTP 403.
 

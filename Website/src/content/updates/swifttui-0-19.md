@@ -29,7 +29,7 @@ A terminal app owns its screen, so diagnostics need another destination. `_print
 
 Framework runtime issues now stream to a redirected stderr as they occur, without writing into a terminal that presents the app. A viewer that disconnects or stalls no longer blocks writes or raises SIGPIPE.
 
-[Logging and Diagnostics](/docs/documentation/swifttuiruntime/logging-and-diagnostics) walks through watching an app from a second terminal, following a debug bundle, and inspecting a compiled browser app.
+[Logging and Diagnostics](https://github.com/SwiftTUI/swift-tui/blob/0.19.0/Sources/SwiftTUIRuntime/SwiftTUIRuntime.docc/Logging-And-Diagnostics.md) walks through watching an app from a second terminal, following a debug bundle, and inspecting a compiled browser app.
 
 ## Focus and lifecycle fixes
 

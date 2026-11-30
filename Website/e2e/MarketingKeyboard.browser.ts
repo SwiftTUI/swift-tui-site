@@ -20,28 +20,16 @@ test.describe("navigation", () => {
     await expect(
       nav.getByRole("link", { name: "Documentation" }),
     ).toHaveAttribute("aria-current", "page");
-    await expect(
-      page
-        .getByRole("navigation", { name: "API reference" })
-        .getByRole("link", { name: "SwiftTUI Charts", exact: true }),
-    ).toHaveAttribute("href", "/docs/charts/documentation/swifttuicharts");
-
-    await page.getByText("Browse guide topics", { exact: true }).focus();
+    const main = page.getByRole("main");
+    const catalogs = main.getByRole("navigation", { name: "API reference" });
+    await expect(main.locator("header a")).toHaveCount(0);
+    await expect(catalogs.getByRole("link")).toHaveCount(5);
+    const charts = catalogs.getByRole("link", { name: "SwiftTUI Charts" });
+    const chartsPath = "/docs/charts/documentation/swifttuicharts";
+    await expect(charts).toHaveAttribute("href", chartsPath);
+    await charts.focus();
     await page.keyboard.press("Enter");
-    await page
-      .getByRole("navigation", { name: "Guide topics" })
-      .getByRole("link", { name: "Charts and dashboards" })
-      .focus();
-    await page.keyboard.press("Enter");
-    await expect(
-      page.getByRole("heading", { name: "Charts and dashboards" }),
-    ).toBeFocused();
-    await expect(
-      page.getByRole("link", { name: "Building Dashboards" }),
-    ).toHaveAttribute(
-      "href",
-      "/docs/charts/documentation/swifttuicharts/building-dashboards",
-    );
+    await expect(page).toHaveURL(chartsPath);
   });
 
   test.describe("without JavaScript", () => {

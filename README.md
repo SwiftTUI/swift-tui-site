@@ -64,7 +64,7 @@ source tag is selected separately so a demo packaging repair can ship without
 republishing the framework. Local builds and deployments use that pin by
 default; the optional `counter_demo_ref` workflow input overrides it.
 
-The documentation build adds library links to the DocC landing page and the guide index.
+The documentation build adds library links to the combined DocC landing page.
 The marketing site uses the same links in its documentation directory.
 
 Local documentation builds and website deployments default to each curated

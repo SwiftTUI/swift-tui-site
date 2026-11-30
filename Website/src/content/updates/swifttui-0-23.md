@@ -34,7 +34,7 @@ A view or view modifier that conforms to `Animatable` now has its body run with 
 
 This changes existing conformers. A view or modifier that conforms to `Animatable` used to be evaluated once, with its new data. A conforming shape used to morph its path point by point. Both now receive every interpolated sample. Remove the conformance from a type that should not be evaluated per frame. A change with no animation, and every change under Reduce Motion, still evaluates the conformer once.
 
-[Animating Views](/docs/documentation/swifttuiviews/animating-views) covers both features, including the values a transition body can interpolate.
+[Animating Views](https://github.com/SwiftTUI/swift-tui/blob/0.23.0/Sources/SwiftTUIViews/SwiftTUIViews.docc/Animating-Views.md) covers both features, including the values a transition body can interpolate.
 
 ## Android host
 

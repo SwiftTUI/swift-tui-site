@@ -70,7 +70,7 @@ releases keep the per-repository curated refs.
 | Page | Content |
 | --- | --- |
 | `/` | The original logo and tagline, the interactive counter with its copyable Swift view, and the “Get Started” instructions for adding SwiftTUI to an app or running the counter locally. |
-| `/guides/` | Developer guides grouped by topic, with links to the framework and library API references. |
+| `/guides/` | DocC module index for the framework and libraries. |
 | `/updates/` | The update archive, individual posts, and RSS feed. |
 
 GitHub and Discord are linked from the shared top bar, and the shared footer
@@ -78,8 +78,7 @@ links to [optional.dev](https://optional.dev/). In development, the
 server serves any composed archives in `dist/docs/`. A checkout without the
 archives links through to the published DocC site.
 
-The topic directory lives in `src/lib/guides.ts`. When updating the DocC pins,
-check the published archives for new articles and use their site-relative DocC paths.
+The catalog links live in `src/lib/docc-archives.ts`.
 
 ## Updates
 

@@ -1,10 +1,6 @@
 // The site owns links between independently versioned DocC archives.
 import { join } from "node:path";
-import {
-  animationGuides,
-  doccGuideIndex,
-  libraryArchives,
-} from "../src/lib/guides";
+import { libraryArchives } from "../src/lib/docc-archives";
 
 function pageData(href: string) {
   const path = href
@@ -48,9 +44,4 @@ await addRelatedLinks(
   "/docs/documentation/",
   "Library catalogs",
   libraryArchives,
-);
-await addRelatedLinks(
-  doccGuideIndex,
-  "Effects and transitions",
-  animationGuides,
 );

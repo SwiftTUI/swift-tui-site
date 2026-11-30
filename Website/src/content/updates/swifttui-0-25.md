@@ -38,7 +38,7 @@ A compositing shader can read the lower glyph at the current paint position, and
 
 `placementEffect` draws the new content during an animated layout change. A stroke-style `border` overload accepts a shader that reads only that stroke's painted cells.
 
-[Transforming a View's Painted Cells](/docs/documentation/swifttuiviews/cell-effects) is the guide.
+[Transforming a View's Painted Cells](https://github.com/SwiftTUI/swift-tui/blob/0.25.0/Sources/SwiftTUIViews/SwiftTUIViews.docc/Cell-Effects.md) is the guide.
 
 ## 0.25.1
 
