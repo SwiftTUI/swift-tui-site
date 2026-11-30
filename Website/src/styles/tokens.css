@@ -225,6 +225,7 @@
   --demo-canvas-height: 240px;
   --site-gutter: clamp(var(--space-4), 4vw, var(--space-16));
   --section-gap: clamp(var(--space-8), 4.5vw, var(--space-16));
+  --masthead-padding: clamp(var(--space-6), 3.4vw, var(--space-12)); /* Block padding of the tinted page header: three quarters of the section gap. */
   --panel-padding: clamp(var(--space-3), 1.7vw, var(--space-6));
   --snippet-padding: clamp(var(--space-3), 1.25vw, var(--space-4));
   --display-tracking: -0.035em;

@@ -69,7 +69,7 @@ releases keep the per-repository curated refs.
 
 | Page | Content |
 | --- | --- |
-| `/` | The original logo and tagline, the interactive counter with its copyable Swift view, and the “Get Started” instructions for adding SwiftTUI to an app or running the counter locally. |
+| `/` | The original logo and tagline, a two-sentence introduction to the framework, the interactive counter with its copyable Swift view, and the “Get Started” instructions for adding SwiftTUI to an app or running the counter locally. |
 | `/guides/` | DocC module index for the framework and libraries. |
 | `/updates/` | The update archive, individual posts, and RSS feed. |
 

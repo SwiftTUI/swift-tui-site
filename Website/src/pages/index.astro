@@ -89,6 +89,10 @@ const project = {
     <Mark size={192} class="hero-logo" />
     <h1>{title} <span>{subtitle}</span></h1>
   </header>
+  <div class="premise">
+    <p>SwiftTUI applies SwiftUI’s declarative programming model and APIs to the terminal.</p>
+    <p>You declare views; the framework handles reactivity, layout, terminal details on macOS, Linux, and Windows.</p>
+  </div>
   <div class="counter-example" id="demo">
     <DemoTerminal />
     <CodeSnippet id="counter-excerpt" label="CounterView.swift" sourceHref={counterViewSource} code={counterView} />
@@ -184,7 +188,7 @@ const project = {
     align-items: center;
     gap: var(--section-gap);
     margin: calc(-1 * var(--section-gap)) calc(-1 * var(--site-gutter)) var(--section-gap);
-    padding: var(--section-gap) var(--site-gutter);
+    padding: var(--masthead-padding) var(--site-gutter);
     background: var(--hero-paper);
   }
   .masthead :global(.hero-logo) { width: var(--hero-logo-size); height: auto; }
@@ -206,6 +210,21 @@ const project = {
   }
   @media (max-width: 42rem) {
     .masthead { grid-template-columns: 1fr; gap: var(--space-4); }
+  }
+
+  .premise { margin-block-end: var(--section-gap); }
+  .premise p {
+    margin: 0;
+    color: var(--site-muted);
+    font-size: var(--reading-size);
+    line-height: var(--reading-leading);
+  }
+  .premise p:first-child {
+    margin-block-end: var(--space-2);
+    color: var(--site-ink);
+    font: 400 var(--article-lead-size) / 1.4 var(--font-serif);
+    letter-spacing: var(--heading-tracking);
+    text-wrap: balance;
   }
 
   .run-it {
