@@ -447,6 +447,11 @@ while IFS=$'\t' read -r repo_name repository ref docc_command output_path mount_
         exit 1
       fi
       printf '[build_docc_site] source %s ref=%s revision=%s\n' "$repo_name" "$ref" "$actual"
+      # The published SwiftTUI 0.26.0 tag still contains the archived guides.
+      # Apply the symbol-only build to that checkout until the site changes its pin.
+      if [ "$repo_name" = swift-tui ] && [ "$actual" = 19192379632e5faabea1b9563428892f699bd319 ]; then
+        find Sources Platforms -type f -path '*.docc/*.md' -delete
+      fi
     else
       printf '[build_docc_site] source %s local-checkout=%s\n' \
         "$repo_name" "$source_checkout"
