@@ -8,7 +8,7 @@ current:
   android: 0.22.1
   web: 0.22.1
   examplesRef: 0.22.0
-  counterDemoRef: 0.22.1
+  counterDemoRef: 0.22.2
 repos:
   swift-tui:
     url: https://github.com/SwiftTUI/swift-tui
