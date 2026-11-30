@@ -22,7 +22,7 @@ GET /ws/scene/<id>?token=…
 
 The browser client bundled with SwiftTUI already does this. When an app serves its own asset directory, WebHost sets a separate cookie that authorizes only static files.
 
-This change is a security exception to the [compatibility policy](https://github.com/SwiftTUI/swift-tui/blob/0.26.0/docs/COMPATIBILITY.md) for the `swifttui.companion/1` profile. [Request and resource boundaries](/docs/documentation/swifttuiwebhost#Request-and-resource-boundaries) has the rules a client must meet.
+This change is a security exception to the [compatibility policy](https://github.com/SwiftTUI/swift-tui/blob/0.26.0/docs/COMPATIBILITY.md) for the `swifttui.companion/1` profile. [Request and resource boundaries](https://github.com/SwiftTUI/swift-tui/blob/0.26.0/Platforms/WebHost/Sources/SwiftTUIWebHost/SwiftTUIWebHost.docc/SwiftTUIWebHost.md#request-and-resource-boundaries) has the rules a client must meet.
 
 WebHost also bounds its listener. It holds at most 32 pending HTTP connections, and a request has ten seconds to finish sending its headers.
 
