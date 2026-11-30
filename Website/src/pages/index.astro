@@ -10,8 +10,8 @@ const title = "SwiftUI semantics,";
 const subtitle = "drawn in terminal cells.";
 const tagline = `${title} ${subtitle}`;
 const counterViewSource = "https://github.com/SwiftTUI/swift-tui-counter-demo/blob/0.22.2/counter/Sources/CounterCore/CounterView.swift";
-const counterView = String.raw`import SwiftTUIEffects
-import SwiftTUIRuntime
+const counterView = String.raw`import SwiftTUI
+import SwiftTUIEffects
 
 struct CounterView: View {
 
@@ -20,16 +20,20 @@ struct CounterView: View {
   var body: some View {
     VStack(spacing: 1) {
       TextFigure("\(count)", font: .future)
-      Button("Increment") {
-        count += 1
-      }
+      Button("Increment") { count += 1 }
     }
     .padding(.horizontal, 6)
     .padding(.vertical, 3)
     .background(.background)
     .border(.tint, style: .heavy)
     .frame(maxWidth: .infinity, maxHeight: .infinity)
-    .background(TileStyle(.checkerShade, foreground: .black.lightened(by: 0.3), background: .black))
+    .background(
+      TileStyle(
+        .checkerShade,
+        foreground: .black.lightened(by: 0.3),
+        background: .black
+      )
+    )
     .feedbackEffect(.ripple, trigger: count)
   }
 }`;
