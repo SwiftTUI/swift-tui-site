@@ -1,6 +1,6 @@
 current:
   swiftTUI: 0.26.0
-  charts: 0.22.0
+  charts: 0.23.0
   terminalView: 0.22.0
   effects: 0.1.0
   transitions: 0.1.0
