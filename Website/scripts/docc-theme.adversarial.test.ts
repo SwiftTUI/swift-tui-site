@@ -57,7 +57,7 @@ test("d1s015 var() with a fallback is left unresolved and reaches theme-settings
   );
 });
 
-// Wave 3 repair scenarios (swift-tui-org campaign two, STUI-1166): ids
+// Wave 3 repair scenarios (the coordination repo's campaign two, STUI-1166): ids
 // w3r37-w3r39 of the wave-3 site repair-hypotheses.json.
 
 const forms = parseTokens(`

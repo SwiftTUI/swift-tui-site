@@ -431,7 +431,7 @@ test("d1s017 an empty or HTML app.wasm is refused by the compressor", async () =
   }
 });
 
-// Wave 3 repair scenarios (swift-tui-org campaign two, STUI-1166): ids
+// Wave 3 repair scenarios (the coordination repo's campaign two, STUI-1166): ids
 // w3r12-w3r30 and w3r42-w3r44 of the wave-3 site repair-hypotheses.json.
 
 /** Writes `text` to `path`, creating its parent directories. */

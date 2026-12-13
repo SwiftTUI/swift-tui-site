@@ -1,6 +1,6 @@
 name: Test
 
-# Site repo gate. Runs on Linux since swift-tui-org plan 2026-08-25-001
+# Site repo gate. Runs on Linux since the coordination repo's plan 2026-08-25-001
 # Stage 4: nothing in Scripts/check_site.sh needs macOS — the WebExample
 # WASM cross-compile, the Astro build, and both DocC archives all run on
 # Linux x86_64 with the swiftly-managed toolchain — and on `macos-26` with no

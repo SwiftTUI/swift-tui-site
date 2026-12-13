@@ -121,7 +121,7 @@ test("d1s013 a symlink inside websiteDist is refused as a deployment input", asy
   expect(await readFile(join(f.website, "index.html"), "utf8")).toBe("Site");
 });
 
-// Wave 3 repair scenarios (swift-tui-org campaign two, STUI-1166): ids
+// Wave 3 repair scenarios (the coordination repo's campaign two, STUI-1166): ids
 // w3r32-w3r34 of the wave-3 site repair-hypotheses.json.
 
 async function previousDeployment(output: string): Promise<string> {

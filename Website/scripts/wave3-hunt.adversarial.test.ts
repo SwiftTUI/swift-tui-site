@@ -1,6 +1,6 @@
-// Wave-3 regression hunt, part CB (swift-tui-org campaign two, STUI-1167):
+// Wave-3 regression hunt, part CB (the coordination repo's campaign two, STUI-1167):
 // neighbours of the aba2410 site-script repairs (STUI-1195 to STUI-1206). The
-// coordination root's wave-3 hunt evidence owns the case descriptions
+// coordination repo's wave-3 hunt evidence owns the case descriptions
 // (w3cb021 to w3cb030). Every shell case runs against a temporary site root
 // assembled as shell-scripts.adversarial.test.ts assembles one; nothing
 // touches the checkout. The wave-4 repair (STUI-1169: STUI-1278 to STUI-1281)
@@ -385,7 +385,7 @@ test("w3cb022 a nested mount reached through a symlink inside the dist is delete
   expect(outcome).toBe("refused before any rm");
 });
 
-// Wave 4 repair scenarios (swift-tui-org campaign two, STUI-1169): ids
+// Wave 4 repair scenarios (the coordination repo's campaign two, STUI-1169): ids
 // w4s03-w4s08 and w4s37 of the wave-4 site repair-hypotheses.json. Mounts are
 // compared as the directories they name, before anything is deleted.
 

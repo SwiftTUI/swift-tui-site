@@ -61,7 +61,7 @@ done
 
 require_text "Scripts/check_site.sh" "$test_workflow"
 require_text ".swift-version" "$test_workflow"
-# Both lanes run on Linux (swift-tui-org plan 2026-08-25-001 Stage 4): nothing
+# Both lanes run on Linux (the coordination repo's plan 2026-08-25-001 Stage 4): nothing
 # in check_site.sh needs macOS, and the macOS gate was the org's largest
 # macOS consumer. brotli comes from apt and binaryen from its pinned release
 # tarball (apt's binaryen 108 breaks the bundle) — never brew.

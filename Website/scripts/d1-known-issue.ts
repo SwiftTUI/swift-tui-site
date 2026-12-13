@@ -1,4 +1,4 @@
-// Known-issue guard for the D1 adversarial corpus (swift-tui-org adversarial
+// Known-issue guard for the D1 adversarial corpus (the coordination repo's adversarial
 // campaign two, STUI-1159). bun:test has no `withKnownIssue`, so a reproduced
 // finding wraps ONLY its failing expectation in `d1KnownIssue`: the suite stays
 // green, the observed failure is printed as a `D1_KNOWN_ASSERTION` line, and

@@ -9,7 +9,7 @@ name: Deploy Website to Cloudflare Pages
 #   /docs/         <- DocC archive
 #   /webexample/   <- swift-tui-counter-demo/WebExample/pages-dist/
 #
-# Runs on Linux since swift-tui-org plan 2026-08-25-001 Stage 4: every step
+# Runs on Linux since the coordination repo's plan 2026-08-25-001 Stage 4: every step
 # here (wasm cross-compile, Astro, DocC, wrangler) runs on ubuntu with the
 # swiftly-managed toolchain, and the macOS runner it used to occupy was the
 # org's most expensive runner class for no platform reason.

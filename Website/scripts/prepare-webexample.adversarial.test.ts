@@ -175,7 +175,7 @@ test("d1s004 a CRLF manifest with a BOM is read correctly", async () => {
   );
 });
 
-// Wave 3 repair scenarios (swift-tui-org campaign two, STUI-1166): ids
+// Wave 3 repair scenarios (the coordination repo's campaign two, STUI-1166): ids
 // w3r02, w3r03 and w3r07-w3r09 of the wave-3 site repair-hypotheses.json.
 
 test("wave3 STUI-1195 an option-shaped counterDemoRef in releases.yml is refused before any git call", async () => {
