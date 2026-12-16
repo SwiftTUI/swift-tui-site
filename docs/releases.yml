@@ -4,7 +4,6 @@ current:
   terminalView: 0.22.0
   effects: 0.1.0
   transitions: 0.1.0
-  swiftUI: 0.22.0
   web: 0.22.1
   examplesRef: 0.22.0
   counterDemoRef: 1.0.0-dev
@@ -24,8 +23,6 @@ repos:
   swift-tui-transitions:
     url: https://github.com/SwiftTUI/swift-tui-transitions
     doccMount: docs/transitions
-  swift-tui-swiftui:
-    url: https://github.com/SwiftTUI/swift-tui-swiftui
   swift-tui-web:
     url: https://github.com/SwiftTUI/swift-tui-web
     npmPackages:
