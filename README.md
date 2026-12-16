@@ -42,9 +42,9 @@ The full artifact has this layout:
 
 ## WebExample and DocC inputs
 
-The public build fetches the `swift-tui-counter-demo` tag selected in
-`docs/releases.yml` into `.build/public-inputs/` and uses the WebExample release-tarball
-dependencies recorded there. To test unpublished changes, point the build at a
+On `1.0.0-dev` the build fetches the matching `swift-tui-counter-demo`
+branch selected in `docs/releases.yml` into `.build/public-inputs/`. That
+checkout supplies WebExample and its Canvas runtime. To test unpublished changes, point the build at a
 local WebExample checkout instead:
 
 ```bash
@@ -60,9 +60,9 @@ resolves it the same way.
 [`docs/releases.yml`](docs/releases.yml) selects the showcased framework,
 libraries, hosts, and applications separately. The site's own version belongs
 to `Website/package.json`. The `current.counterDemoRef`
-source tag is selected separately so a demo packaging repair can ship without
-republishing the framework. Local builds and deployments use that pin by
-default; the optional `counter_demo_ref` workflow input overrides it.
+ref is selected separately so a demo packaging repair can ship without
+republishing the framework. Local builds and deployments use that ref by
+default. The optional `counter_demo_ref` workflow input overrides it.
 
 The documentation build adds library links to the combined DocC landing page.
 The marketing site uses the same links in its documentation directory.

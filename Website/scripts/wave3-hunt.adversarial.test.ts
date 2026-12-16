@@ -1005,15 +1005,13 @@ async function composeFixture() {
     "TerminalApp/dist/scene-manifest.json": "scene manifest",
     "wasm-scene-worker.js": "worker code",
     "index.css": "body { margin: 0 }",
-    "index.html":
-      '<script type="module" src="./index.js"></script><link rel="stylesheet" href="./index.css">',
-    "dom.html": '<script type="module" src="./index.js"></script>',
+    "index.html": '<script type="module" src="./index.js"></script>',
   }))
     await plant(join(demo, path), text);
   return { website, demo, output };
 }
 
-test("w3cb028 a dom.html without its stylesheet reference is refused before the previous tree is removed", async () => {
+test("w3cb028 a demo index without its stylesheet reference is refused before the previous tree is removed", async () => {
   const f = await composeFixture();
   const marker = await plant(
     join(f.output, "previous-deployment.marker"),

@@ -13,9 +13,9 @@ documentation.
 | `Scripts/` | Gates + build: `build_docc_site.sh`, `check_site.sh` |
 
 The Astro build compiles and compresses the WebExample wasm for the live browser
-demo (from the tagged `swift-tui-counter-demo` repo). Public builds fetch tagged
-counter-demo and web artifacts by default. Use
-`WEBEXAMPLE_DIR` only for unpublished local inputs.
+demo. On `1.0.0-dev`, `docs/releases.yml` selects the counter demo's matching
+branch. The counter owns the browser package dependencies. Use
+`WEBEXAMPLE_DIR` to test local inputs.
 
 ## Toolchains
 

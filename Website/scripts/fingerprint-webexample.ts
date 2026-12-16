@@ -15,7 +15,7 @@ function replaceReference(contents: string, from: string, to: string) {
   return contents.replaceAll(from, to);
 }
 
-/** Fingerprint the copied deployment graph without modifying tagged inputs. */
+/** Fingerprint the copied deployment graph without modifying the source files. */
 export async function fingerprintWebExample(site: string) {
   const demo = join(site, "webexample");
   const plan = await planWebExampleFingerprint(
@@ -60,21 +60,12 @@ export async function planWebExampleFingerprint(
   );
   const frontendName = namedByContent("index.js", frontend);
   const stylesheetName = namedByContent("index.css", stylesheet);
-  const pages = await Promise.all(
-    ["index.html", "dom.html"].map(async (path) => {
-      let html = await readFile(join(demo, path), "utf8");
-      html = replaceReference(
-        html,
-        'src="./index.js"',
-        `src="./${frontendName}"`,
-      );
-      html = replaceReference(
-        html,
-        'href="./index.css"',
-        `href="./${stylesheetName}"`,
-      );
-      return [path, html] as const;
-    }),
+  let html = await readFile(join(demo, "index.html"), "utf8");
+  html = replaceReference(html, 'src="./index.js"', `src="./${frontendName}"`);
+  html = replaceReference(
+    html,
+    'href="./index.css"',
+    `href="./${stylesheetName}"`,
   );
   const rules = [
     `/webexample/${wasmName}\n  Cache-Control: public, max-age=31536000, immutable, no-transform\n  Content-Type: application/wasm\n  Content-Encoding: br`,
@@ -91,7 +82,7 @@ export async function planWebExampleFingerprint(
       [manifestName, manifest],
       [frontendName, frontend],
       [stylesheetName, stylesheet],
-      ...pages,
+      ["index.html", html],
     ],
     headers: `${headers.trimEnd()}\n\n${rules.join("\n\n")}\n`,
   };

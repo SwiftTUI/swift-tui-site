@@ -2,11 +2,12 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import LinkArrow from "./LinkArrow.astro";
+import { counterDemoRef } from "../lib/site-releases";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const iframeSrc = `${base}/webexample/?embed=marketing`;
 const webExampleHref = `${base}/webexample/`;
-const sourceHref = "https://github.com/SwiftTUI/swift-tui-counter-demo/tree/main/WebExample";
+const sourceHref = `https://github.com/SwiftTUI/swift-tui-counter-demo/tree/${counterDemoRef}/WebExample`;
 const isDev = import.meta.env.DEV;
 const webExampleDir =
   process.env.WEBEXAMPLE_DIR ?? "../.build/public-inputs/swift-tui-counter-demo/WebExample";

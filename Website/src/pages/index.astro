@@ -4,12 +4,12 @@ import DemoTerminal from "../components/DemoTerminal.astro";
 import LinkArrow from "../components/LinkArrow.astro";
 import Mark from "../components/Mark.astro";
 import Site from "../layouts/Site.astro";
-import { frameworkVersion } from "../lib/site-releases";
+import { counterDemoRef, frameworkVersion } from "../lib/site-releases";
 
 const title = "SwiftUI semantics,";
 const subtitle = "drawn in terminal cells.";
 const tagline = `${title} ${subtitle}`;
-const counterViewSource = "https://github.com/SwiftTUI/swift-tui-counter-demo/blob/0.22.3/counter/Sources/CounterCore/CounterView.swift";
+const counterViewSource = `https://github.com/SwiftTUI/swift-tui-counter-demo/blob/${counterDemoRef}/counter/Sources/CounterCore/CounterView.swift`;
 const counterView = String.raw`import SwiftTUI
 import SwiftTUIEffects
 
@@ -46,7 +46,7 @@ const packageSetup = `// Package dependencies
 
 // Executable target dependencies
 .product(name: "SwiftTUI", package: "swift-tui"),`;
-const runCounter = `git clone https://github.com/SwiftTUI/swift-tui-counter-demo
+const runCounter = `git clone --branch ${counterDemoRef} https://github.com/SwiftTUI/swift-tui-counter-demo
 cd swift-tui-counter-demo
 swift run --package-path counter counter`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");

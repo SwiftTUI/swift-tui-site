@@ -71,21 +71,19 @@ async function fixture() {
     "index.css": "body { margin: 0 }",
     "index.html":
       '<script type="module" src="./index.js"></script><link rel="stylesheet" href="./index.css">',
-    "dom.html":
-      '<script type="module" src="./index.js"></script><link rel="stylesheet" href="./index.css">',
   }))
     await writeFile(join(demo, path), text);
   return { root, website, demo, output };
 }
 
-test("d1s012 a missing _headers, _redirects, DocC shell or demo dom.html fails only after the previous deployment tree was deleted", async () => {
+test("d1s012 a missing _headers, _redirects, DocC shell or demo wasm preserves the previous deployment", async () => {
   // Contract: compose-cloudflare.ts:74, "Validate required inputs before
   // replacing the generated deployment tree."
   const missing: [where: "website" | "demo", path: string][] = [
     ["website", "_headers"],
     ["website", "_redirects"],
     ["website", "docs/charts/index.html"],
-    ["demo", "dom.html"],
+    ["demo", "TerminalApp/dist/assets/app.wasm"],
   ];
   for (const [where, path] of missing) {
     const f = await fixture();
@@ -187,7 +185,7 @@ test("wave3 STUI-1203 a complete input still replaces the previous tree", async 
   const f = await fixture();
   const marker = await previousDeployment(f.output);
   const counts = await composeCloudflare(f.website, f.demo, f.output, "sha");
-  expect(counts).toEqual({ views: 3, other: 7, site: 22 });
+  expect(counts).toEqual({ views: 3, other: 7, site: 21 });
   expect(await present(marker)).toBe(false);
   expect(
     await readFile(join(f.output, "site/docs/index.html"), "utf8"),

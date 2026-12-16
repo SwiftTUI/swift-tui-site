@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Regenerates the site's Ioskeley Mono web subset in Website/public/fonts/.
 #
-# The source is the set of faces that the installed @swifttui/web package
-# ships for its DOM renderer, so run `bun install --cwd Website` first. The
-# script needs uv (https://docs.astral.sh/uv/) to run fontTools' pyftsubset.
+# Pass a directory containing the Ioskeley Mono 34.4.0 WOFF2 faces and LICENSE.md.
+# The script uses uv (https://docs.astral.sh/uv/) to run fontTools' pyftsubset.
 #
 # /fonts/* is cached as immutable for a year (Website/public/_headers). When
 # the bytes of a face change, raise REVISION so the face gets a new file name,
@@ -16,7 +15,7 @@ FONTTOOLS_VERSION=4.69.1
 BROTLI_VERSION=1.2.1
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-source_dir="$repo_root/Website/node_modules/@swifttui/web/fonts"
+source_dir="${1:?Usage: Scripts/subset_mono_font.sh /path/to/ioskeley-mono}"
 output_dir="$repo_root/Website/public/fonts"
 
 # Basic Latin through Latin Extended-A, general punctuation, the euro sign,
@@ -38,12 +37,17 @@ if ! command -v uv >/dev/null 2>&1; then
   exit 1
 fi
 
+# Check every original and its license before writing any subset.
+(cd "$source_dir" && shasum -a 256 --check <<'HASHES'
+f8f147c0f0818dc67a4bb055b4ba805df4914b05cb37601fdddf003a3e2bca2f  IoskeleyMono-Regular.woff2
+ecb4c9be16ba0ef098f5e578669bc6b3475384c573057daf889e8bbde7f38ea6  IoskeleyMono-Bold.woff2
+a639ec84dae0846e202896c27034c85a3eaf8ec61350f454c7d0820223db5c15  IoskeleyMono-Italic.woff2
+9d86d441dca57c8fbe8d74d07b4a5ae4a851b8827ae00859b1319284c745d811  LICENSE.md
+HASHES
+)
+
 for face in Regular Bold Italic; do
   source_file="$source_dir/IoskeleyMono-$face.woff2"
-  if [ ! -f "$source_file" ]; then
-    >&2 echo "subset_mono_font: missing $source_file; run bun install --cwd Website."
-    exit 1
-  fi
   output_file="$output_dir/IoskeleyMono-$face.subset-$REVISION.woff2"
   uv run --quiet \
     --with "fonttools==$FONTTOOLS_VERSION" --with "brotli==$BROTLI_VERSION" \

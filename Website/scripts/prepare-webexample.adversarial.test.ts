@@ -201,10 +201,10 @@ test("wave3 STUI-1195 an existing checkout fetches and checks out the ref behind
   const log = await result.log();
   expect(result.exitCode).toBe(0);
   expect(log).toContain(
-    `git -C ${f.checkoutRoot} fetch --tags --force origin -- 1.2.3+site.1\n`,
+    `git -C ${f.checkoutRoot} fetch --no-tags origin -- 1.2.3+site.1\n`,
   );
   expect(log).toContain(
-    `git -C ${f.checkoutRoot} checkout --force 1.2.3+site.1 --\n`,
+    `git -C ${f.checkoutRoot} checkout --detach --force FETCH_HEAD --\n`,
   );
   expect(log).toContain(`git -C ${f.checkoutRoot} clean -fdx\n`);
 });

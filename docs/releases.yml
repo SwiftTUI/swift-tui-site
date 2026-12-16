@@ -7,7 +7,7 @@ current:
   swiftUI: 0.22.0
   web: 0.22.1
   examplesRef: 0.22.0
-  counterDemoRef: 0.22.3
+  counterDemoRef: 1.0.0-dev
 repos:
   swift-tui:
     url: https://github.com/SwiftTUI/swift-tui

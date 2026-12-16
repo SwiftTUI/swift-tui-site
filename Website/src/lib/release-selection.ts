@@ -13,3 +13,15 @@ export function frameworkVersionFromManifest(text: string): string {
   }
   return version;
 }
+
+/** The counter source links and clone command follow the embedded demo. */
+export function counterDemoRefFromManifest(text: string): string {
+  const ref: unknown = parse(text, { uniqueKeys: true })?.current
+    ?.counterDemoRef;
+  if (typeof ref !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._/+-]*$/.test(ref)) {
+    throw new Error(
+      "docs/releases.yml must select a valid current.counterDemoRef",
+    );
+  }
+  return ref;
+}

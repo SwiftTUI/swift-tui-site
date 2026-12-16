@@ -52,7 +52,7 @@ the demo's loading, ready, and retry states. The demo tests use a same-origin
 iframe fixture. Run `bun run test:browser:built` against an existing build.
 Reports and failure artifacts stay in `../.build/site-browser-results/`.
 
-By default, wasm scripts fetch the tagged public WebExample input recorded in
+On `1.0.0-dev` the wasm scripts fetch the counter branch selected in
 `../docs/releases.yml` into `../.build/public-inputs/`. Set `WEBEXAMPLE_DIR` to
 the path of a WebExample checkout only for unpublished local inputs; a relative
 path is resolved from this directory. Full website builds generate DocC from
@@ -104,11 +104,12 @@ The site follows the system's light or dark appearance.
 The fonts in `public/fonts/` are self-hosted. Keep the upstream OFL licenses
 beside the IBM Plex and Ioskeley Mono font files.
 
-Ioskeley Mono is the monospace face, the same one the SwiftTUI DOM renderer
-draws terminal cells with. `Scripts/subset_mono_font.sh` makes the three web
-subsets from the faces `@swifttui/web` ships. `/fonts/*` is cached as
-immutable for a year, so a regenerated face needs a new file name; the script
-explains how.
+The site's monospace face is [Ioskeley Mono](https://github.com/ahatem/IoskeleyMono).
+To reproduce the three subsets, run `Scripts/subset_mono_font.sh <directory>`
+from the repository root. Supply `IoskeleyMono-{Regular,Bold,Italic}.woff2`
+(version 34.4.0) and `LICENSE.md`. The script verifies their SHA-256 digests
+before using `uv` to run fontTools. The site caches `/fonts/*` as immutable
+for a year, so changed bytes need a new file name.
 
 The DocC archives get the same system through `docs-theme/`: `bun run
 docc-theme` generates `theme-settings.json` (Swift-DocC-Render's theme file,

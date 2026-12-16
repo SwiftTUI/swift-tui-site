@@ -91,8 +91,6 @@ async function fixture() {
     "index.css": "body { margin: 0 }",
     "index.html":
       '<script type="module" src="./index.js"></script><link rel="stylesheet" href="./index.css">',
-    "dom.html":
-      '<script type="module" src="./index.js"></script><link rel="stylesheet" href="./index.css">',
   }))
     await writeFile(join(demo, path), text);
   return { root, website, demo, output, data };
@@ -106,7 +104,7 @@ test("preserves every DocC data byte and keeps shells, search, and demo on the m
     f.output,
     "release-sha",
   );
-  expect(counts).toEqual({ views: 3, other: 7, site: 22 });
+  expect(counts).toEqual({ views: 3, other: 7, site: 21 });
   for (const [path, content] of Object.entries(f.data)) {
     const shard = path.includes("/swifttuiviews/") ? "views" : "other";
     expect(await readFile(join(f.output, shard, path), "utf8")).toBe(content);
@@ -155,7 +153,7 @@ test("excludes oversized compiler linking digests without changing the input arc
   expect(await composeCloudflare(f.website, f.demo, f.output, "sha")).toEqual({
     views: 3,
     other: 7,
-    site: 22,
+    site: 21,
   });
   for (const path of paths) {
     await rejects(stat(join(f.output, "site", path)), { code: "ENOENT" });
@@ -229,7 +227,7 @@ test("moves overflowing Views directories into spare data capacity and routes ev
   }
   expect(
     await composeCloudflare(f.website, f.demo, f.output, "sha", 22),
-  ).toEqual({ views: 17, other: 22, site: 22 });
+  ).toEqual({ views: 17, other: 22, site: 21 });
   for (const [name, count, shard] of [
     ["large", 15, "other"],
     ["small", 14, "views"],
@@ -325,9 +323,6 @@ test("a new WASM deployment loads fresh bytes through a returning browser's cach
       script,
       /\.\/(TerminalApp\/dist\/scene-manifest(?:\.[a-f0-9]+)?\.json)/,
     );
-    expect(
-      await readFile(join(f.output, "site/webexample/dom.html"), "utf8"),
-    ).toContain(`src="./${entry}"`);
     return {
       entry,
       wasm,

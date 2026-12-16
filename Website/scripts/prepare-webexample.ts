@@ -84,20 +84,19 @@ async function ensurePublicCounterDemoCheckout(
   await mkdir(dirname(checkoutRoot), { recursive: true });
 
   if (await isExpectedCounterDemoCheckout(checkoutRoot)) {
-    // `--` ends option parsing before the refspec; a revision before `--`
-    // cannot be taken for a pathspec.
+    // A cached branch can lag behind the fetched ref. Use the exact commit
+    // just fetched, whether the input was a branch or a tag.
+    run(["git", "-C", checkoutRoot, "fetch", "--no-tags", "origin", "--", ref]);
     run([
       "git",
       "-C",
       checkoutRoot,
-      "fetch",
-      "--tags",
+      "checkout",
+      "--detach",
       "--force",
-      "origin",
+      "FETCH_HEAD",
       "--",
-      ref,
     ]);
-    run(["git", "-C", checkoutRoot, "checkout", "--force", ref, "--"]);
     run(["git", "-C", checkoutRoot, "clean", "-fdx"]);
     return;
   }

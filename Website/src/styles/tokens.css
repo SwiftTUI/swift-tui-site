@@ -373,9 +373,7 @@
   font-weight: 400;
   letter-spacing: 0.05em;
 }
-/* Ioskeley Mono is the face the SwiftTUI DOM renderer draws terminal cells
-   with. These are subsets of the faces @swifttui/web ships, made by
-   Scripts/subset_mono_font.sh; they omit contextual alternates, so code keeps
+/* Scripts/subset_mono_font.sh omits contextual alternates so code shows
    the characters as typed. */
 @font-face {
   font-family: "Ioskeley Mono";
