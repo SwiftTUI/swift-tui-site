@@ -96,6 +96,33 @@ async function fixture() {
   return { root, website, demo, output, data };
 }
 
+test("core alpha remains available locally without consuming the stable Pages budget", async () => {
+  const f = await fixture();
+  const preview = join(f.website, "docs/core");
+  await mkdir(join(preview, "data"), { recursive: true });
+  await writeFile(join(preview, "index.html"), "Preview shell");
+  await writeFile(join(preview, "data/documentation.json"), "Preview data");
+  const counts = await composeCloudflare(
+    f.website,
+    f.demo,
+    f.output,
+    "sha",
+    21,
+  );
+  expect(counts).toEqual({ views: 3, other: 7, site: 21 });
+  expect(await readFile(join(preview, "index.html"), "utf8")).toBe(
+    "Preview shell",
+  );
+  expect(await readFile(join(preview, "data/documentation.json"), "utf8")).toBe(
+    "Preview data",
+  );
+  for (const project of ["site", "views", "other"]) {
+    expect(
+      await stat(join(f.output, project, "docs/core")).catch(() => null),
+    ).toBeNull();
+  }
+});
+
 test("preserves every DocC data byte and keeps shells, search, and demo on the main site", async () => {
   const f = await fixture();
   const counts = await composeCloudflare(

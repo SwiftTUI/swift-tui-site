@@ -86,7 +86,13 @@ export async function composeCloudflare(
   await validateInputs(websiteDist, webExampleDist);
   await rm(output, { recursive: true, force: true });
   const site = join(output, "site");
-  await cp(websiteDist, site, { recursive: true });
+  // The core alpha is a separate DocC preview. Keep its full archive in
+  // dist for local use without duplicating the stable API on Pages.
+  const corePreview = resolve(websiteDist, "docs/core");
+  await cp(websiteDist, site, {
+    recursive: true,
+    filter: (source) => resolve(source) !== corePreview,
+  });
   await rm(join(site, "webexample"), { recursive: true, force: true });
   await cp(webExampleDist, join(site, "webexample"), { recursive: true });
   await fingerprintWebExample(site);

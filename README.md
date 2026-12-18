@@ -89,6 +89,15 @@ it. Mounts are compared as directories, so a spelling that differs only in case
 on a case-insensitive volume, or a path through a symlink, counts as the mount
 it reaches. The build checks all of this before it deletes anything.
 
+### Previewing SwiftTUI Core
+
+The documentation build also produces the Core alpha archive under
+`Website/dist/docs/core`. Serve `Website/dist` locally and open
+`/docs/core/documentation/` to browse it. The Pages deployment keeps the
+stable reference at `/docs/documentation/` and links to the
+[alpha migration guide](https://github.com/SwiftTUI/swift-tui/blob/1.0.0-alpha.1/docs/MIGRATION-1.0-alpha.md).
+The separate alpha archive stays out of the three Pages projects.
+
 ## Cloudflare deployment
 
 The dispatch-only deployment workflow builds the complete site, then runs
