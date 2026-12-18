@@ -8,6 +8,7 @@ set -euo pipefail
 # coordination overlay's pre-tag gates) or a fresh clone of its release ref.
 #
 # Local checkout inputs:
+#   swift-tui-core   -> SWIFTTUI_CORE_CHECKOUT
 #   swift-tui        -> SWIFTTUI_CHECKOUT
 #   swift-tui-charts -> SWIFTTUI_CHARTS_CHECKOUT
 #   swift-tui-effects -> SWIFTTUI_EFFECTS_CHECKOUT
@@ -51,6 +52,7 @@ fi
 
 checkout_variable_for_repo() {
   case "$1" in
+  swift-tui-core) printf 'SWIFTTUI_CORE_CHECKOUT' ;;
   swift-tui) printf 'SWIFTTUI_CHECKOUT' ;;
   swift-tui-charts) printf 'SWIFTTUI_CHARTS_CHECKOUT' ;;
   swift-tui-effects) printf 'SWIFTTUI_EFFECTS_CHECKOUT' ;;

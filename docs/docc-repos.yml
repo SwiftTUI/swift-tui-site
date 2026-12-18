@@ -5,6 +5,12 @@ swiftRepos:
     doccCommand: Scripts/build_docc_archive.sh --hosting-base-path docs --output-path .build-docs
     outputPath: .build-docs
     mountPath: docs
+  - name: swift-tui-core
+    repository: SwiftTUI/swift-tui-core
+    ref: 1.0.0-alpha.2
+    doccCommand: Scripts/build_docc_archive.sh --hosting-base-path docs/core --output-path .build-docs
+    outputPath: .build-docs
+    mountPath: docs/core
   - name: swift-tui-charts
     repository: SwiftTUI/swift-tui-charts
     ref: 0.23.0

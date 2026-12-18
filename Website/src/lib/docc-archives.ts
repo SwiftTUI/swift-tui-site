@@ -5,6 +5,7 @@ const effects = "/docs/effects/documentation/swifttuieffects";
 const transitions = "/docs/transitions/documentation/swifttuitransitions";
 
 export const libraryArchives = [
+  ["SwiftTUI Core (alpha)", "/docs/core/documentation/"],
   ["SwiftTUI Charts", charts],
   ["SwiftTUI Effects", effects],
   ["SwiftTUI Transitions", transitions],
